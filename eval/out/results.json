@@ -1,0 +1,203 @@
+{
+  "summary": {
+    "cases": 900,
+    "recovered": 1,
+    "top1": 0.9811111111111112,
+    "uniqueFromSteps": 0.9622222222222222,
+    "uniqueFromAnswer": 0.8588888888888889,
+    "meanCandidatesSteps": 1.0377777777777777,
+    "meanCandidatesAnswer": 1.1822222222222223,
+    "slips": {
+      "n": 120,
+      "recognisedAsSlip": 1,
+      "wronglyBlamedOnRule": 0.016666666666666666
+    },
+    "probes": {
+      "slip 0": {
+        "ambiguousCases": 7,
+        "accuracy": 1,
+        "meanProbes": 1.1428571428571428,
+        "accuracyAll": 1
+      },
+      "slip 0.1": {
+        "ambiguousCases": 7,
+        "accuracy": 1,
+        "meanProbes": 2,
+        "accuracyAll": 0.9777777777777777
+      },
+      "slip 0.2": {
+        "ambiguousCases": 7,
+        "accuracy": 1,
+        "meanProbes": 2.142857142857143,
+        "accuracyAll": 0.9777777777777777
+      }
+    }
+  },
+  "rows": [
+    {
+      "rule": "M-move-sign",
+      "n": 60,
+      "recovered": 1,
+      "top1": 0.95,
+      "uniqueFromSteps": 0.9,
+      "uniqueFromAnswer": 0.7666666666666667,
+      "meanCandidatesSteps": 1.1,
+      "meanCandidatesAnswer": 1.35,
+      "combinedShare": 0.43333333333333335
+    },
+    {
+      "rule": "M-drop-term",
+      "n": 60,
+      "recovered": 1,
+      "top1": 1,
+      "uniqueFromSteps": 1,
+      "uniqueFromAnswer": 0.9,
+      "meanCandidatesSteps": 1,
+      "meanCandidatesAnswer": 1.1333333333333333,
+      "combinedShare": 0.4
+    },
+    {
+      "rule": "M-sub-coef",
+      "n": 60,
+      "recovered": 1,
+      "top1": 1,
+      "uniqueFromSteps": 1,
+      "uniqueFromAnswer": 1,
+      "meanCandidatesSteps": 1,
+      "meanCandidatesAnswer": 1,
+      "combinedShare": 0
+    },
+    {
+      "rule": "M-flip-divide",
+      "n": 60,
+      "recovered": 1,
+      "top1": 1,
+      "uniqueFromSteps": 1,
+      "uniqueFromAnswer": 0.9833333333333333,
+      "meanCandidatesSteps": 1,
+      "meanCandidatesAnswer": 1.0166666666666666,
+      "combinedShare": 0
+    },
+    {
+      "rule": "M-mul-coef",
+      "n": 60,
+      "recovered": 1,
+      "top1": 1,
+      "uniqueFromSteps": 1,
+      "uniqueFromAnswer": 0.9833333333333333,
+      "meanCandidatesSteps": 1,
+      "meanCandidatesAnswer": 1.0166666666666666,
+      "combinedShare": 0
+    },
+    {
+      "rule": "M-drop-neg",
+      "n": 60,
+      "recovered": 1,
+      "top1": 1,
+      "uniqueFromSteps": 1,
+      "uniqueFromAnswer": 0.31666666666666665,
+      "meanCandidatesSteps": 1,
+      "meanCandidatesAnswer": 1.9,
+      "combinedShare": 0
+    },
+    {
+      "rule": "M-distribute-first",
+      "n": 60,
+      "recovered": 1,
+      "top1": 1,
+      "uniqueFromSteps": 1,
+      "uniqueFromAnswer": 1,
+      "meanCandidatesSteps": 1,
+      "meanCandidatesAnswer": 1,
+      "combinedShare": 0.55
+    },
+    {
+      "rule": "M-minus-first",
+      "n": 60,
+      "recovered": 1,
+      "top1": 0.9333333333333333,
+      "uniqueFromSteps": 0.8666666666666667,
+      "uniqueFromAnswer": 0.8833333333333333,
+      "meanCandidatesSteps": 1.1333333333333333,
+      "meanCandidatesAnswer": 1.1166666666666667,
+      "combinedShare": 0.31666666666666665
+    },
+    {
+      "rule": "M-combine-unlike",
+      "n": 60,
+      "recovered": 1,
+      "top1": 0.9916666666666667,
+      "uniqueFromSteps": 0.9833333333333333,
+      "uniqueFromAnswer": 0.8833333333333333,
+      "meanCandidatesSteps": 1.0166666666666666,
+      "meanCandidatesAnswer": 1.1333333333333333,
+      "combinedShare": 0.5166666666666667
+    },
+    {
+      "rule": "M-divide-some",
+      "n": 60,
+      "recovered": 1,
+      "top1": 1,
+      "uniqueFromSteps": 1,
+      "uniqueFromAnswer": 0.9166666666666666,
+      "meanCandidatesSteps": 1,
+      "meanCandidatesAnswer": 1.0833333333333333,
+      "combinedShare": 0.48333333333333334
+    },
+    {
+      "rule": "M-clear-some",
+      "n": 60,
+      "recovered": 1,
+      "top1": 0.9916666666666667,
+      "uniqueFromSteps": 0.9833333333333333,
+      "uniqueFromAnswer": 0.9833333333333333,
+      "meanCandidatesSteps": 1.0166666666666666,
+      "meanCandidatesAnswer": 1.0333333333333334,
+      "combinedShare": 0.5166666666666667
+    },
+    {
+      "rule": "M-fraction-divide",
+      "n": 60,
+      "recovered": 1,
+      "top1": 0.9916666666666667,
+      "uniqueFromSteps": 0.9833333333333333,
+      "uniqueFromAnswer": 0.9833333333333333,
+      "meanCandidatesSteps": 1.0166666666666666,
+      "meanCandidatesAnswer": 1.0166666666666666,
+      "combinedShare": 0
+    },
+    {
+      "rule": "M-fraction-subtract",
+      "n": 60,
+      "recovered": 1,
+      "top1": 1,
+      "uniqueFromSteps": 1,
+      "uniqueFromAnswer": 1,
+      "meanCandidatesSteps": 1,
+      "meanCandidatesAnswer": 1,
+      "combinedShare": 0
+    },
+    {
+      "rule": "M-reverse-subtract",
+      "n": 60,
+      "recovered": 1,
+      "top1": 0.8666666666666667,
+      "uniqueFromSteps": 0.7333333333333333,
+      "uniqueFromAnswer": 0.36666666666666664,
+      "meanCandidatesSteps": 1.2666666666666666,
+      "meanCandidatesAnswer": 1.8333333333333333,
+      "combinedShare": 0.5
+    },
+    {
+      "rule": "M-add-coef",
+      "n": 60,
+      "recovered": 1,
+      "top1": 0.9916666666666667,
+      "uniqueFromSteps": 0.9833333333333333,
+      "uniqueFromAnswer": 0.9166666666666666,
+      "meanCandidatesSteps": 1.0166666666666666,
+      "meanCandidatesAnswer": 1.1,
+      "combinedShare": 0
+    }
+  ]
+}

@@ -1,0 +1,997 @@
+[
+  {
+    "id": "MaE03",
+    "ex": 2,
+    "problem": "Evaluate: (2^9)(3^4)(5^6)=",
+    "work": [
+      "Evaluate: (2^9)(3^4)(5^6)=",
+      "2^9 = 2+2+2+2+2+2+2+2+2=18",
+      "3^4=3+3+3+3=12",
+      "5^6=5+5+5+5+5+5=30",
+      "18*12*30=6480"
+    ],
+    "skipped": "Use one letter for the unknown (found e, v, a, l, u, t)"
+  },
+  {
+    "id": "MaE03",
+    "ex": 3,
+    "problem": "5^-2=?",
+    "work": [
+      "5^-2=?",
+      "5^-2=5*10^-2"
+    ],
+    "skipped": "Unexpected \"^\""
+  },
+  {
+    "id": "MaE03",
+    "ex": 4,
+    "problem": "Evaluate: 9^3-5^4 =",
+    "work": [
+      "Evaluate: 9^3-5^4 =",
+      "9^3-5^4=9+9+9-(5+5+5+5)=27-20=7"
+    ],
+    "skipped": "Use one letter for the unknown (found e, v, a, l, u, t)"
+  },
+  {
+    "id": "MaE04",
+    "ex": 1,
+    "problem": "(z -4)^2=",
+    "work": [
+      "(z -4)^2=",
+      "(z-4)(z+4)=z^2+4z-4z-16=z^2-16"
+    ],
+    "skipped": "Unexpected \"^\""
+  },
+  {
+    "id": "MaE04",
+    "ex": 2,
+    "problem": "(z -4)^2=",
+    "work": [
+      "(z -4)^2=",
+      "(z-4)^2=(z+2)(z-2)"
+    ],
+    "skipped": "Unexpected \"^\""
+  },
+  {
+    "id": "MaE08",
+    "ex": 1,
+    "problem": "4/5+2/3=",
+    "work": [
+      "4/5+2/3=",
+      "4/5+2/3=6/8"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE08",
+    "ex": 2,
+    "problem": "1/4+2/3=",
+    "work": [
+      "1/4+2/3=",
+      "1/4+2/3=3/7"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE09",
+    "ex": 1,
+    "problem": "Add 1/2+1/4=?",
+    "work": [
+      "Add 1/2+1/4=?",
+      "1/2 = 1/4",
+      "+      +",
+      "1/4 = 1/4",
+      "----     ----",
+      "2/4"
+    ],
+    "skipped": "Use one letter for the unknown (found a, d)"
+  },
+  {
+    "id": "MaE09",
+    "ex": 2,
+    "problem": "Add 2/5+1/2=?",
+    "work": [
+      "Add 2/5+1/2=?",
+      "2/5 = 2/10",
+      "+         +",
+      "1/2 = 1/10",
+      "----     ----",
+      "3/10"
+    ],
+    "skipped": "Use one letter for the unknown (found a, d)"
+  },
+  {
+    "id": "MaE09",
+    "ex": 3,
+    "problem": "Add 3/5+1/3=?",
+    "work": [
+      "Add 3/5+1/3=?",
+      "3/5 = 3/15",
+      "+        +",
+      "1/3 = 1/15",
+      "----     ----",
+      "4/15"
+    ],
+    "skipped": "Use one letter for the unknown (found a, d)"
+  },
+  {
+    "id": "MaE09",
+    "ex": 4,
+    "problem": "Add 3/4+1/2=?",
+    "work": [
+      "Add 3/4+1/2=?",
+      "3/4=3/4",
+      "1/2=1/4",
+      "3/4+1/4=4/4"
+    ],
+    "skipped": "Use one letter for the unknown (found a, d)"
+  },
+  {
+    "id": "MaE10",
+    "ex": 1,
+    "problem": "x+1/3=7",
+    "work": [
+      "x+1/3=7",
+      "x=7-1/3=6/3=2"
+    ],
+    "skipped": "Only one = sign per line"
+  },
+  {
+    "id": "MaE10",
+    "ex": 3,
+    "problem": "6-1 1/4=",
+    "work": [
+      "6-1 1/4=",
+      "6-1 1/4=5 1/4"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE11",
+    "ex": 1,
+    "problem": "6 2/3-3 1/6=",
+    "work": [
+      "6 2/3-3 1/6=",
+      "6 2/3-3 1/6=(6-3)+(2-1)/(6-3)=3 1/3"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE11",
+    "ex": 2,
+    "problem": "4 5/8-1 3/4=",
+    "work": [
+      "4 5/8-1 3/4=",
+      "4 5/8-1 3/4=(4-1)+(5-3)/(8-4)=3 2/4"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE11",
+    "ex": 3,
+    "problem": "5 3/8-2 2/3=",
+    "work": [
+      "5 3/8-2 2/3=",
+      "5 3/8-2 2/3=(5-3)+(3-2)/(8-3)=3 1/5"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE11",
+    "ex": 4,
+    "problem": "7 2/5-4 7/10=",
+    "work": [
+      "7 2/5-4 7/10=",
+      "7 2/5-4 7/10=(7-4)+(7-2)/(10-5)=3 5/5"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE12",
+    "ex": 1,
+    "problem": "4/5*3/4=",
+    "work": [
+      "4/5*3/4=",
+      "4/5*3/4=166"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE12",
+    "ex": 2,
+    "problem": "2/3*4/6=",
+    "work": [
+      "2/3*4/6=",
+      "2/3*4/6=132"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE12",
+    "ex": 3,
+    "problem": "1/2*3/8=",
+    "work": [
+      "1/2*3/8=",
+      "1/2*3/8=68"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE12",
+    "ex": 4,
+    "problem": "2/3*4/6=",
+    "work": [
+      "2/3*4/6=",
+      "2/3*4/6=132"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE13",
+    "ex": 1,
+    "problem": "2/3*3=",
+    "work": [
+      "2/3*3=",
+      "2/3*3=(2*3)/(3*3)=6/9"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE13",
+    "ex": 2,
+    "problem": "1/4*6=",
+    "work": [
+      "1/4*6=",
+      "1/4*6=(1*6)/(4*6)=6/24"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE13",
+    "ex": 3,
+    "problem": "4/5*2=",
+    "work": [
+      "4/5*2=",
+      "4/5*2=(4*2)/(5*2)=8/10"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE13",
+    "ex": 4,
+    "problem": "3/8*4=",
+    "work": [
+      "3/8*4=",
+      "3/8*4=(3*4)/(8*4)=12/32"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE14",
+    "ex": 1,
+    "problem": "4/6÷2/2=?",
+    "work": [
+      "4/6÷2/2=?",
+      "4/6÷2/2=2/3"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE14",
+    "ex": 2,
+    "problem": "6/8÷2/8=?",
+    "work": [
+      "6/8÷2/8=?",
+      "6/8÷2/8=3/1"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE14",
+    "ex": 3,
+    "problem": "6/10÷2/4=?",
+    "work": [
+      "6/10÷2/4=?",
+      "6/10÷2/4=3/2"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE14",
+    "ex": 4,
+    "problem": "7/5÷3/2=?",
+    "work": [
+      "7/5÷3/2=?",
+      "7/5÷3/2=2/2"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE15",
+    "ex": 1,
+    "problem": "2/3÷3/8=?",
+    "work": [
+      "2/3÷3/8=?",
+      "2/3÷3/8=3/2*3/8=9/16"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE15",
+    "ex": 2,
+    "problem": "2/5÷1/3=?",
+    "work": [
+      "2/5÷1/3=?",
+      "2/5÷1/3=5/2*1/3=5/6"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE15",
+    "ex": 3,
+    "problem": "3/4÷1/5=?",
+    "work": [
+      "3/4÷1/5=?",
+      "3/4÷1/5=4/3*1/5=4/15"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE15",
+    "ex": 4,
+    "problem": "5/8÷2/3=?",
+    "work": [
+      "5/8÷2/3=?",
+      "5/8÷2/3=8/5*2/3=16/15"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE16",
+    "ex": 1,
+    "problem": "0.8+0.4=",
+    "work": [
+      "0.8+0.4=",
+      ".8",
+      "+ .4",
+      "-------",
+      ".12"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE16",
+    "ex": 2,
+    "problem": "6.7+8.5=",
+    "work": [
+      "6.7+8.5=",
+      "6.7",
+      "+ 8.5",
+      "-------",
+      "14.12"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE16",
+    "ex": 3,
+    "problem": "0.6+0.9=",
+    "work": [
+      "0.6+0.9=",
+      ".6",
+      "+.9",
+      "-------",
+      "0.15"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE16",
+    "ex": 4,
+    "problem": "0.5+0.8=",
+    "work": [
+      "0.5+0.8=",
+      ".5",
+      "+.8",
+      "------",
+      ".13"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE17",
+    "ex": 1,
+    "problem": "60-1.35=?",
+    "work": [
+      "60-1.35=?",
+      "60",
+      "- 1.35",
+      "-----------",
+      "59.35"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE17",
+    "ex": 2,
+    "problem": "24.8-2.26=?",
+    "work": [
+      "24.8-2.26=?",
+      "24.8",
+      "-   2.26",
+      "-----------",
+      "22.66"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE17",
+    "ex": 4,
+    "problem": "87-0.31=?",
+    "work": [
+      "87-0.31=?",
+      "87",
+      "-   .31",
+      "---------",
+      "87.31"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE18",
+    "ex": 1,
+    "problem": "-8+6=",
+    "work": [
+      "-8+6=",
+      "-8+6=2"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE18",
+    "ex": 2,
+    "problem": "5+-9=",
+    "work": [
+      "5+-9=",
+      "5+-9=4"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE18",
+    "ex": 3,
+    "problem": "7+-2=",
+    "work": [
+      "7+-2=",
+      "7+-2=-5"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE18",
+    "ex": 4,
+    "problem": "4+-3=",
+    "work": [
+      "4+-3=",
+      "4+-3=7"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE19",
+    "ex": 1,
+    "problem": "-6+-8=",
+    "work": [
+      "-6+-8=",
+      "-6+-8=2"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE19",
+    "ex": 2,
+    "problem": "-8+-3=",
+    "work": [
+      "-8+-3=",
+      "-8+-3=5"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE19",
+    "ex": 3,
+    "problem": "-4+-3=",
+    "work": [
+      "-4+-3=",
+      "-4+-3=7"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE19",
+    "ex": 4,
+    "problem": "-2+-5=",
+    "work": [
+      "-2+-5=",
+      "-2+-5=7"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE20",
+    "ex": 1,
+    "problem": "6.7*3=?",
+    "work": [
+      "6.7*3=?",
+      "6.7",
+      "x 3",
+      "-------",
+      "2.01"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE20",
+    "ex": 2,
+    "problem": "21.8*.4=?",
+    "work": [
+      "21.8*.4=?",
+      "21.8",
+      "x .4",
+      "-------",
+      "87.2"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE20",
+    "ex": 3,
+    "problem": "4.35*2.3=?",
+    "work": [
+      "4.35*2.3=?",
+      "4.35",
+      "x 2.3",
+      "----------",
+      "1305",
+      "870",
+      "-------",
+      "100.05"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE20",
+    "ex": 4,
+    "problem": "4.5*0.1=?",
+    "work": [
+      "4.5*0.1=?",
+      "4.5",
+      "x 0.1",
+      "---------",
+      "45."
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE21",
+    "ex": 1,
+    "problem": "253-179=",
+    "work": [
+      "253-179=",
+      "253",
+      "- 179",
+      "----------",
+      "126"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE21",
+    "ex": 3,
+    "problem": "241-96=",
+    "work": [
+      "241-96=",
+      "241",
+      "-96",
+      "-------",
+      "255"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE22",
+    "ex": 1,
+    "problem": "2.57÷3=?",
+    "work": [
+      "2.57÷3=?",
+      "[Image]"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE22",
+    "ex": 2,
+    "problem": "9.35÷.7=?",
+    "work": [
+      "9.35÷.7=?",
+      "[Image]"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE22",
+    "ex": 3,
+    "problem": "38.6÷4=?",
+    "work": [
+      "38.6÷4=?",
+      "[Image]"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE22",
+    "ex": 4,
+    "problem": "8.24÷5=?",
+    "work": [
+      "8.24÷5=?",
+      "[Image]"
+    ],
+    "skipped": "Unexpected \"?\""
+  },
+  {
+    "id": "MaE25",
+    "ex": 3,
+    "problem": "If 5/8=x/24 then find x",
+    "work": [
+      "If 5/8=x/24 then find x",
+      "x = 5*8÷24",
+      "40÷24=40/24=20/12=10/6"
+    ],
+    "skipped": "Use one letter for the unknown (found i, f, x, t, h, e, n, d)"
+  },
+  {
+    "id": "MaE32",
+    "ex": 1,
+    "problem": "x+1-3+1-1+2-1=6 in the context of putting blocks in and out of a bag",
+    "work": [
+      "x+1-3+1-1+2-1=6 in the context of putting blocks in and out of a bag",
+      "That’s putting in 4 and taking out 5.",
+      "x+4-5=6",
+      "x=6-5-4",
+      "x=6+9=15"
+    ],
+    "skipped": "Use one letter for the unknown (found x, i, n, t, h, e, c, o, f, p, u, g, b, l, k, s, a, d)"
+  },
+  {
+    "id": "MaE32",
+    "ex": 4,
+    "label": "when students mistakenly add two negative numbers, yielding a positive sum, particularly in equations with variables",
+    "source": "Bishop et. al. (2016)\np. 87",
+    "problem": "-8-3=x",
+    "work": [
+      "-8-3=x",
+      "x=11"
+    ],
+    "firstWrong": 1,
+    "wrongLine": "-8 - 3 = x  →  x = 11",
+    "diagnosis": [
+      "M-reverse-subtract (exact, +0)"
+    ],
+    "slip": "-11 = x"
+  },
+  {
+    "id": "MaE33",
+    "ex": 1,
+    "label": "when students interchange minuend and subtrahend, reversing subtraction order, causing calculation errors, especially in equations or expressions",
+    "source": "L Linchevski, N Herscovics (1996)\np. 46",
+    "problem": "13n+196=391",
+    "work": [
+      "13n+196=391",
+      "13n=196-391",
+      "13n=-195",
+      "n=-15"
+    ],
+    "firstWrong": 1,
+    "wrongLine": "13x + 196 = 391  →  13x = 196 - 391",
+    "diagnosis": [
+      "M-move-sign (exact, +1)",
+      "M-reverse-subtract (exact, +1)"
+    ],
+    "slip": "13x = 195"
+  },
+  {
+    "id": "MaE33",
+    "ex": 2,
+    "label": "when students interchange minuend and subtrahend, reversing subtraction order, causing calculation errors, especially in equations or expressions",
+    "source": "L Linchevski, N Herscovics (1996)\np. 46",
+    "problem": "5n+12=3n+24",
+    "work": [
+      "5n+12=3n+24",
+      "5n+12−5n=3n+24−5n",
+      "12=−2n+24",
+      "12−24=−2n+24−24",
+      "−12=−2n",
+      "n=-12/-2",
+      "n=6"
+    ],
+    "firstWrong": -1,
+    "wrongLine": null,
+    "diagnosis": [],
+    "slip": null
+  },
+  {
+    "id": "MaE33",
+    "ex": 3,
+    "problem": "16n-215=265",
+    "work": [
+      "16n-215=265",
+      "16n-215-265=0",
+      "16n=265-215=50",
+      "n=50/16",
+      "n=3.125"
+    ],
+    "skipped": "Only one = sign per line"
+  },
+  {
+    "id": "MaE33",
+    "ex": 4,
+    "label": "when students interchange minuend and subtrahend, reversing subtraction order, causing calculation errors, especially in equations or expressions",
+    "source": "L Linchevski, N Herscovics (1996)\np. 52",
+    "problem": "19n+67-11n-48=131",
+    "work": [
+      "19n+67-11n-48=131",
+      "(11n-19n)+(67-48)=131",
+      "8n-21=131",
+      "8n=131+21",
+      "n=72"
+    ],
+    "firstWrong": 1,
+    "wrongLine": "19x + 67 - 11x - 48 = 131  →  11x - 19x + 67 - 48 = 131",
+    "diagnosis": [
+      "M-move-sign (exact, +2)"
+    ],
+    "slip": "8x + 19 = 131"
+  },
+  {
+    "id": "MaE34",
+    "ex": 1,
+    "problem": "5+6*10=",
+    "work": [
+      "5+6*10=",
+      "5+6*10=11*10=110"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE34",
+    "ex": 2,
+    "problem": "17-3*5=",
+    "work": [
+      "17-3*5=",
+      "17-3*5=14*5=70"
+    ],
+    "skipped": "The line ends too early"
+  },
+  {
+    "id": "MaE41",
+    "ex": 1,
+    "problem": "What shape would the graph of the function y=x^2+1 have? Elaborate a data table and sketch the graph.",
+    "work": [
+      "What shape would the graph of the function y=x^2+1 have? Elaborate a data table and sketch the graph.",
+      "[Image]"
+    ],
+    "skipped": "Use one letter for the unknown (found w, h, a, t, s, p, e, o, u, l, d, g, r, f, n, c, i, y, x, v, b, k)"
+  },
+  {
+    "id": "MaE41",
+    "ex": 2,
+    "problem": "For the function f(x)=2x^2+3x-1, (i) make a table of data points and (ii) sketch a graph of the data",
+    "work": [
+      "For the function f(x)=2x^2+3x-1, (i) make a table of data points and (ii) sketch a graph of the data",
+      "x   |    y",
+      "0   |    1",
+      "1  |   8",
+      "1.5    | 11.5",
+      "5   |  36",
+      "-1  |  -6",
+      "[No graph provided]"
+    ],
+    "skipped": "Use one letter for the unknown (found f, o, r, t, h, e, u, n, c, i, x, m, a, k, b, l, d, p, s, g)"
+  },
+  {
+    "id": "MaE41",
+    "ex": 3,
+    "problem": "For the function f(x)=2x^2+3x-1, (a) make a sketch of the graph of the function's inverse (b) make a table of data points that represents the inverse function, and (c) find the explicit equation for the inverse function",
+    "work": [
+      "For the function f(x)=2x^2+3x-1, (a) make a sketch of the graph of the function's inverse (b) make a table of data points that represents the inverse function, and (c) find the explicit equation for the inverse function",
+      "(a)",
+      "y  |  x",
+      "0  |",
+      "(b)",
+      "??",
+      "(c)",
+      "2x^2+3x-1=0",
+      "x=[-3+-[9-4(2)(-1)]^(1/2)]÷[(2)(2)]=[-3+-(17^(1/2))]÷4"
+    ],
+    "skipped": "Use one letter for the unknown (found f, o, r, t, h, e, u, n, c, i, x, a, m, k, s, g, p, v, b, l, d, q)"
+  },
+  {
+    "id": "MaE47",
+    "ex": 1,
+    "problem": "h+m+n=h+p+n always, sometimes, or never true?",
+    "work": [
+      "h+m+n=h+p+n always, sometimes, or never true?",
+      "never true"
+    ],
+    "skipped": "Use one letter for the unknown (found h, m, n, p, a, l, w, y, s, o, e, t, i, r, v, u)"
+  },
+  {
+    "id": "MaE48",
+    "ex": 2,
+    "problem": "What can you say about r if r=s+t and r+s+t=30",
+    "work": [
+      "What can you say about r if r=s+t and r+s+t=30",
+      "r < 30"
+    ],
+    "skipped": "Use one letter for the unknown (found w, h, a, t, c, n, y, o, u, s, b, r, i, f, d)"
+  },
+  {
+    "id": "MaE48",
+    "ex": 4,
+    "problem": "What can you say about c if c+d=10 and c is less than d?",
+    "work": [
+      "What can you say about c if c+d=10 and c is less than d?",
+      "c=4"
+    ],
+    "skipped": "Use one letter for the unknown (found w, h, a, t, c, n, y, o, u, s, b, i, f, d, l, e)"
+  },
+  {
+    "id": "MaE49",
+    "ex": 3,
+    "problem": "x+4=2",
+    "work": [
+      "x+4=2",
+      "x=2",
+      "Variables can't take negative numbers, so the answer has to be 2"
+    ],
+    "skipped": "Use one letter for the unknown (found \"V\")"
+  },
+  {
+    "id": "MaE50",
+    "ex": 2,
+    "problem": "(x+3)^2<=6x+18",
+    "work": [
+      "(x+3)^2<=6x+18",
+      "(x+3)^2+6(x+3)=0"
+    ],
+    "skipped": "Unexpected \"^\""
+  },
+  {
+    "id": "MaE51",
+    "ex": 4,
+    "problem": "the remaining equation, 3n=39. Once the equation was solved, n=13, students were asked if this solution was also true for the original equation, 5n+3n+11=5n+11+39",
+    "work": [
+      "the remaining equation, 3n=39. Once the equation was solved, n=13, students were asked if this solution was also true for the original equation, 5n+3n+11=5n+11+39",
+      "I'm not sure that the solution is true for the original equation"
+    ],
+    "skipped": "Use one letter for the unknown (found t, h, e, r, m, a, i, n, g, q, u, o, c, w, s, l, v, d, k, f)"
+  },
+  {
+    "id": "MaE52",
+    "ex": 2,
+    "label": "when students neglect to check their solutions or make errors during the checking process",
+    "source": "Perrenet & Wolters, 1994\np. 5",
+    "problem": "t-24=23t",
+    "work": [
+      "t-24=23t",
+      "-24=24t",
+      "-1=t",
+      "t=-1"
+    ],
+    "firstWrong": 1,
+    "wrongLine": "x - 24 = 23x  →  -24 = 24x",
+    "diagnosis": [
+      "M-move-sign (exact, +0)"
+    ],
+    "slip": "-24 = 22x"
+  },
+  {
+    "id": "MaE52",
+    "ex": 3,
+    "label": "when students neglect to check their solutions or make errors during the checking process",
+    "source": "Perrenet, J. C., & Wolters, M. A. \n(1994)\np.5",
+    "problem": "m-3=4m",
+    "work": [
+      "m-3=4m",
+      "m=3m",
+      "m=3"
+    ],
+    "firstWrong": 1,
+    "wrongLine": "x - 3 = 4x  →  x = 3x",
+    "diagnosis": [
+      "M-drop-term (answer, +0)",
+      "M-combine-unlike (answer, +0)"
+    ],
+    "slip": null
+  },
+  {
+    "id": "MaE52",
+    "ex": 4,
+    "label": "when students neglect to check their solutions or make errors during the checking process",
+    "source": "Perrenet, J. C., & Wolters, M. A. \n(1994)\np.5",
+    "problem": "4p+40=60",
+    "work": [
+      "4p+40=60",
+      "4p=20",
+      "p=5"
+    ],
+    "firstWrong": -1,
+    "wrongLine": null,
+    "diagnosis": [],
+    "slip": null
+  },
+  {
+    "id": "MaE53",
+    "ex": 4,
+    "problem": "mn=",
+    "work": [
+      "mn=",
+      "23"
+    ],
+    "skipped": "Use one letter for the unknown (found m, n)"
+  },
+  {
+    "id": "MaE55",
+    "ex": 1,
+    "label": "when students struggle to recognize when to combine like terms, failing to add or subtract terms with the same variable, as in 4x+2x+x=7x",
+    "source": "Ashlock, 2006",
+    "problem": "2x+x=24",
+    "work": [
+      "2x+x=24",
+      "x=2",
+      "22+2=24"
+    ],
+    "firstWrong": 1,
+    "wrongLine": "2x + x = 24  →  x = 2",
+    "diagnosis": [],
+    "slip": "x = 8"
+  },
+  {
+    "id": "MaE55",
+    "ex": 2,
+    "label": "when students struggle to recognize when to combine like terms, failing to add or subtract terms with the same variable, as in 4x+2x+x=7x",
+    "source": "Ashlock, 2006",
+    "problem": "3x+2x=50",
+    "work": [
+      "3x+2x=50",
+      "x=0",
+      "30+20=50"
+    ],
+    "firstWrong": 1,
+    "wrongLine": "3x + 2x = 50  →  x = 0",
+    "diagnosis": [
+      "M-drop-term (answer, +1)",
+      "M-combine-unlike (answer, +1)"
+    ],
+    "slip": null
+  },
+  {
+    "id": "MaE55",
+    "ex": 3,
+    "label": "when students struggle to recognize when to combine like terms, failing to add or subtract terms with the same variable, as in 4x+2x+x=7x",
+    "source": "Ashlock, 2006",
+    "problem": "5x+6x=110",
+    "work": [
+      "5x+6x=110",
+      "x=0",
+      "50+60=110"
+    ],
+    "firstWrong": 1,
+    "wrongLine": "5x + 6x = 110  →  x = 0",
+    "diagnosis": [
+      "M-drop-term (answer, +1)",
+      "M-combine-unlike (answer, +1)"
+    ],
+    "slip": null
+  }
+]

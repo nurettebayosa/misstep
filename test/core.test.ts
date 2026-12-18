@@ -35,8 +35,16 @@ describe("parse + show round trip", () => {
 });
 
 describe("parse errors", () => {
-  it.each(["3x + 2", "3x = 2 = 1", "3y = 2", "3(x+1 = 2", "x = 4/0", "= 4"])("%s", (s) => {
+  it.each(["3x + 2", "3x = 2 = 1", "3y = 2x", "3(x+1 = 2", "x = 4/0", "= 4"])("%s", (s) => {
     expect(() => parseEq(s)).toThrow(ParseError);
+  });
+});
+
+describe("other letters", () => {
+  it("reads n, t and fraction coefficients", () => {
+    expect(showSol(solve(parseEq("13n + 196 = 391")))).toBe("x = 15");
+    expect(showSol(solve(parseEq("7 - 1/2n = 18")))).toBe("x = -22");
+    expect(showSol(solve(parseEq("t - 24 = 23t")))).toBe("x = -12/11");
   });
 });
 

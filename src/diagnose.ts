@@ -11,6 +11,18 @@ export interface Match {
   produced: Eq;
   /** Ordinary steps the student also did in the same line. */
   extraSteps: number;
+  /** Prior weight: simpler explanations (fewer extra steps, exact line) are more likely. */
+  weight: number;
+}
+
+export const weightOf = (strength: "exact" | "answer", extraSteps: number) =>
+  (strength === "exact" ? 1 : 0.05) * 0.25 ** extraSteps;
+
+/** The simplest explanations: exact matches with the fewest extra steps. */
+export function leading(d: Diagnosis): Match[] {
+  const first = d.matches[0];
+  if (!first) return [];
+  return d.matches.filter((m) => m.strength === first.strength && m.extraSteps === first.extraSteps);
 }
 
 export interface Slip {
@@ -62,12 +74,12 @@ export function diagnose(prev: Eq, next: Eq, mal: Rule[] = MAL): Diagnosis {
           const extra = b.steps + c.steps;
           const cur = best.get(rule.id);
           if (!cur || cur.strength !== "exact" || extra < cur.extraSteps) {
-            best.set(rule.id, { rule, strength: "exact", produced, extraSteps: extra });
+            best.set(rule.id, { rule, strength: "exact", produced, extraSteps: extra, weight: weightOf("exact", extra) });
           }
         }
         if (!best.has(rule.id) && target) {
           const s = solOrNull(produced);
-          if (s && sameSol(s, target)) best.set(rule.id, { rule, strength: "answer", produced, extraSteps: b.steps });
+          if (s && sameSol(s, target)) best.set(rule.id, { rule, strength: "answer", produced, extraSteps: b.steps, weight: weightOf("answer", b.steps) });
         }
       }
     }

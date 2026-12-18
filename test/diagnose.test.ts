@@ -42,7 +42,7 @@ describe("worked cases", () => {
     expect(showEq(r.slip!.intended)).toMatch(/2x = 8|x = 4/);
   });
   it("checkWork finds the first wrong line", () => {
-    const w = checkWork(["5x + 3 = 2x + 12", "3x + 3 = 12", "3x = 12 + 3", "x = 5"].map(parseEq));
+    const w = checkWork(["5x + 3 = 2x + 12", "3x + 3 = 12", "3x = 12 + 3", "x = 5"].map((s) => parseEq(s)));
     expect(w.firstWrong).toBe(2);
     expect(w.diagnosis!.matches[0]!.rule.id).toBe("M-move-sign");
   });

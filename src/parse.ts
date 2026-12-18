@@ -12,7 +12,14 @@ export class ParseError extends Error {
 
 type Tok = { t: "num"; v: Q; pos: number } | { t: "x"; pos: number } | { t: "op"; v: string; pos: number };
 
-function tokenize(src: string): Tok[] {
+/** The one letter used as the unknown in a line (x if none). */
+export function unknownOf(src: string): string {
+  const letters = new Set((src.match(/[a-zA-Z]/g) ?? []).map((c) => c.toLowerCase()));
+  if (letters.size > 1) throw new ParseError(`Use one letter for the unknown (found ${[...letters].join(", ")})`, 0);
+  return [...letters][0] ?? "x";
+}
+
+function tokenize(src: string, unknown = "x"): Tok[] {
   const s = src
     .replace(/[\u2212\u2013\u2014]/g, "-")
     .replace(/[\u00d7\u00b7\u22c5]/g, "*")
@@ -34,7 +41,7 @@ function tokenize(src: string): Tok[] {
       i += m[0].length;
       continue;
     }
-    if (c === "x" || c === "X") {
+    if (c.toLowerCase() === unknown) {
       out.push({ t: "x", pos: i });
       i++;
       continue;
@@ -44,7 +51,7 @@ function tokenize(src: string): Tok[] {
       i++;
       continue;
     }
-    if (/[a-wyzA-WYZ]/.test(c)) throw new ParseError(`Only the letter x is supported (found "${c}")`, i);
+    if (/[a-zA-Z]/.test(c)) throw new ParseError(`Use one letter for the unknown (found "${c}")`, i);
     throw new ParseError(`Unexpected "${c}"`, i);
   }
   return out;
@@ -153,6 +160,10 @@ class Parser {
 }
 
 function times(a: Node, b: Node): Node {
+  // 1/2n is read as the coefficient 1/2 in front of n.
+  if (a.k === "div" && a.a.k === "num" && a.b.k === "num" && (b.k === "x" || b.k === "add")) {
+    return mul(num(a.a.v.div(a.b.v)), b);
+  }
   // A number in front of x or a bracket is a coefficient: 3·x → 3x, -1·(…) → -(…).
   if (a.k === "num" && (b.k === "x" || b.k === "add")) {
     return a.v.isOne() ? b : mul(a, b);
@@ -161,10 +172,10 @@ function times(a: Node, b: Node): Node {
   return mul(...fs);
 }
 
-export function parseEq(src: string): Eq {
-  return new Parser(tokenize(src), src.length).equation();
+export function parseEq(src: string, unknown = unknownOf(src)): Eq {
+  return new Parser(tokenize(src, unknown), src.length).equation();
 }
 
-export function parseExpr(src: string): Node {
-  return new Parser(tokenize(src), src.length).expression();
+export function parseExpr(src: string, unknown = unknownOf(src)): Node {
+  return new Parser(tokenize(src, unknown), src.length).expression();
 }
