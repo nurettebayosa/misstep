@@ -4,7 +4,7 @@
 
 Everything runs in the browser: no account, no server, no AI model. Nothing a student types leaves the page.
 
-**Try it:** https://misstep-nine.vercel.app · **Devpost:** https://devpost.com/software/misstep-r8t50p (ConstructEd 2026)
+**Try it:** https://misstep-nine.vercel.app · **Devpost:** https://devpost.com/software/misstep-r8t50p (ConstructEd 2026) · **Video (1:49):** https://youtu.be/jW_o450Ul5I
 
 ## Why
 
