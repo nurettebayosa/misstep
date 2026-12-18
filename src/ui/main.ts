@@ -366,13 +366,22 @@ function renderAnalysis(a: Analysis, u: string, wrongRow: number) {
 
   if (a.issues.length) {
     const iss = a.issues[0]!;
+    const msg = iss.message.replace(/\.+$/, "");
+    const letters = /one letter/i.test(msg);
+    const title =
+      iss.kind === "nonlinear" ? `Line ${iss.line + 1} is not a linear equation` : letters ? "Use one letter for the unknown" : `Line ${iss.line + 1} could not be read`;
+    const help =
+      iss.kind === "nonlinear"
+        ? "Misstep checks equations like 3(x + 2) = 15, where x is never multiplied by itself."
+        : letters
+          ? `${esc(msg)}. Pick one letter and use it on every line.`
+          : `${esc(msg)}. Write one equation per line with a single = sign, for example <span class="score">2<i class="v">${esc(u)}</i> + 3 = 11</span>.`;
     body.innerHTML = `
       <div class="a-lead">
-        <h3>Line ${iss.line + 1} could not be read</h3>
-        <p class="a-sub">${esc(iss.message)}.</p>
-        <p class="a-sub">Write one equation per line with a single = sign, for example <span class="score">2${`<i class="v">${esc(u)}</i>`} + 3 = 11</span>.</p>
+        <h3>${title}</h3>
+        <p class="a-sub">${help}</p>
       </div>`;
-    say(`Line ${iss.line + 1} could not be read. ${iss.message}.`);
+    say(`${title}.`);
     return;
   }
 

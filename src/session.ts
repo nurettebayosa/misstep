@@ -44,7 +44,7 @@ export function analyze(raw: string[]): Analysis {
       eqs.push(e);
     } catch (err) {
       if (err instanceof ParseError) issues.push({ line: i, kind: "parse", message: err.message, pos: err.pos });
-      else if (err instanceof NonLinear) issues.push({ line: i, kind: "nonlinear", message: "This line is not a linear equation, which this tool does not check yet." });
+      else if (err instanceof NonLinear) issues.push({ line: i, kind: "nonlinear", message: "This line is not a linear equation" });
       else issues.push({ line: i, kind: "parse", message: (err as Error).message, pos: 0 });
     }
   });
