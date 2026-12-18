@@ -413,17 +413,33 @@ function drawThread(sols: (Sol | null)[], wrongRow: number) {
 
   // the analyst's circle around the line that changed the answer
   if (wrongRow >= 0) {
-    // circle the written line itself, leaving the margin and its thread clear
-    const li = rows[wrongRow]!.li.getBoundingClientRect();
-    const inp = rows[wrongRow]!.input.getBoundingClientRect();
-    const left = inp.left - 4;
-    const right = Math.min(inp.right, box.left + x0 - 14);
-    const cx = (left + right) / 2 - box.left;
+    // circle the written line itself: the loop's left edge sits in the gap between the line number
+    // and the first glyph (measured, so the 4px stroke and its casing never cover either)
+    const row = rows[wrongRow]!;
+    const li = row.li.getBoundingClientRect();
+    const inp = row.input.getBoundingClientRect();
+    const noRight = (row.li.querySelector(".line-no") as HTMLElement).getBoundingClientRect();
+    const cs = getComputedStyle(row.input);
+    const textLeft = inp.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
+    const numberRight = noRight.left + noRight.width / 2 + 6; // centred digits, about 12px wide
+    const targetLeft = (numberRight + textLeft) / 2 - box.left;
+    const right = Math.min(inp.right, box.left + x0 - 14) - box.left;
     const cy = li.top - box.top + Math.min(li.height, 52) / 2;
-    const rx = (right - left) / 2;
     const ry = Math.min(li.height, 52) / 2 + 2;
     // a hand-drawn loop that overshoots its start, like a pen on a replay
-    const d = `M${cx - rx * 0.15} ${cy - ry} C ${cx + rx * 0.9} ${cy - ry * 1.08}, ${cx + rx * 1.04} ${cy + ry * 0.9}, ${cx} ${cy + ry} S ${cx - rx * 1.05} ${cy + ry * 0.2}, ${cx - rx * 0.92} ${cy - ry * 0.45} S ${cx - rx * 0.2} ${cy - ry * 1.1}, ${cx + rx * 0.25} ${cy - ry * 0.98}`;
+    const loop = (cx: number, rx: number) =>
+      `M${cx - rx * 0.15} ${cy - ry} C ${cx + rx * 0.9} ${cy - ry * 1.08}, ${cx + rx * 1.04} ${cy + ry * 0.9}, ${cx} ${cy + ry} S ${cx - rx * 1.05} ${cy + ry * 0.2}, ${cx - rx * 0.92} ${cy - ry * 0.45} S ${cx - rx * 0.2} ${cy - ry * 1.1}, ${cx + rx * 0.25} ${cy - ry * 0.98}`;
+    let leftGuess = targetLeft;
+    let d = loop((leftGuess + right) / 2, (right - leftGuess) / 2);
+    const probe = svgEl("path", { d }) as SVGPathElement;
+    threadSvg.append(probe);
+    for (let k = 0; k < 2; k++) {
+      const bb = probe.getBBox();
+      leftGuess += targetLeft - bb.x;
+      d = loop((leftGuess + right) / 2, (right - leftGuess) / 2);
+      probe.setAttribute("d", d);
+    }
+    probe.remove();
     const casing = svgEl("path", { class: `circle-casing${animate ? " draw" : ""}`, d });
     const circle = svgEl("path", { class: `circle${animate ? " draw" : ""}`, d });
     threadSvg.append(casing, circle);

@@ -23,6 +23,11 @@ with sync_playwright() as p:
         expect("changed the answer" in pg.inner_text("#analysis-body h3"), f"{tag} misstep found on load")
         ts = pg.inner_text(".line >> nth=0 >> .typeset")
         expect(ts.replace("\u2212", "-").startswith("5x + 3"), f"{tag} typeset keeps spaces ({ts!r})")
+        gap = pg.evaluate("""() => { const c=document.querySelector('#thread .circle'); const bb=c.getBBox(); const sv=document.querySelector('#thread').getBoundingClientRect();
+          const row=document.querySelector('.line[data-state=changed]'); const t=document.createRange(); t.selectNodeContents(row.querySelector('.typeset span'));
+          const n=document.createRange(); n.selectNodeContents(row.querySelector('.line-no')); const e=sv.left+bb.x;
+          return {inner: e+3.25, outer: e-3.25, text: t.getBoundingClientRect().left, num: n.getBoundingClientRect().right} }""")
+        expect(gap["inner"] < gap["text"] - 1 and gap["outer"] > gap["num"] + 1, f"{tag} pen loop sits between line number and text {gap}")
         # probe -> stepwise result
         pg.fill("#probe-answer", "abc"); pg.press("#probe-answer", "Enter")
         expect("Type a number" in pg.inner_text("#probe-err"), f"{tag} probe rejects non-numbers")
