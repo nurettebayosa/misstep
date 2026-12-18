@@ -12,9 +12,8 @@ export const NO_RULE: Hyp = { id: "none", rule: null };
  * What answer a student holding `rule` would give: follow the ordinary path and apply the
  * mis-rule at the first line where it can apply. A rule that never applies predicts the correct answer.
  */
-export function predict(rule: Rule | null, problem: Eq): string[] {
-  const path = solvePath(problem);
-  const correct = answerOf(problem);
+export function predict(rule: Rule | null, problem: Eq, path: Eq[] = solvePath(problem)): string[] {
+  const correct = answerOf(path[path.length - 1] ?? problem);
   if (!rule) return correct ? [correct.toString()] : [];
   for (const line of path) {
     const outs = rule.apply(line);
@@ -159,8 +158,10 @@ export function update(post: Posterior, hyps: Hyp[], problem: Eq, answer: string
 const H = (ps: number[]) => -ps.reduce((s, p) => (p > 0 ? s + p * Math.log2(p) : s), 0);
 
 /** Expected bits of information about the student's rule from asking `problem`. */
-export function infoGain(post: Posterior, hyps: Hyp[], problem: Eq, o = DEFAULTS): number {
-  const preds = new Map(hyps.map((h) => [h.id, predict(h.rule, problem)]));
+export function infoGain(post: Posterior, hyps: Hyp[], problem: Eq, o = DEFAULTS, out?: Map<string, string[]>): number {
+  const path = solvePath(problem);
+  const preds = out ?? new Map<string, string[]>();
+  for (const h of hyps) preds.set(h.id, predict(h.rule, problem, path));
   const outcomes = new Set<string>();
   for (const p of preds.values()) for (const a of p) outcomes.add(a);
   const prior = hyps.map((h) => post.get(h.id) ?? 0);
@@ -198,12 +199,13 @@ export function chooseProbe(post: Posterior, hyps: Hyp[], seed = 1, tries = 240,
     const family = names[i % names.length]!;
     const problem = FAMILIES[family]!(r);
     if (!problem) continue;
-    const gain = infoGain(post, hyps, problem, o);
+    const preds = new Map<string, string[]>();
+    const gain = infoGain(post, hyps, problem, o, preds);
     // prefer friendlier numbers when two probes are about equally informative
     const score = gain - Math.abs(answerOf(problem)?.toNumber() ?? 99) * 1e-3;
     if (score > bestScore) {
       bestScore = score;
-      best = { problem, family, gain, predictions: Object.fromEntries(hyps.map((h) => [h.id, predict(h.rule, problem)])) };
+      best = { problem, family, gain, predictions: Object.fromEntries(preds) };
     }
   }
   return best;

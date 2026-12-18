@@ -102,7 +102,7 @@ export function needsProbe(s: ProbeState): boolean {
 }
 
 export function nextProbe(s: ProbeState): ProbeQuestion | null {
-  const p = chooseProbe(new Map(s.posterior), hypsOf(s), s.seed + s.asked.length * 7919, 240);
+  const p = chooseProbe(new Map(s.posterior), hypsOf(s), s.seed + s.asked.length * 7919, 120);
   if (!p || p.gain < 0.05) return null;
   return { problem: showEq(p.problem), gain: p.gain };
 }

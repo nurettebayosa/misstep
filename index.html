@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Misstep: find the step where the answer changed</title>
+    <meta name="description" content="Type your working for a linear equation. Misstep finds the first line that changes the answer, shows the belief behind it, and asks one question when two beliefs fit. Nothing leaves your browser." />
+    <meta name="theme-color" content="#0F1E33" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#editor">Skip to the working</a>
+    <header class="rail">
+      <a class="brand" href="/" aria-label="Misstep, home">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M9 3v13" />
+          <path class="mark-break" d="M9 16h12" />
+          <path d="M21 16v13" />
+          <circle class="mark-pen" cx="21" cy="16" r="5.5" />
+        </svg>
+        <span>Misstep</span>
+      </a>
+      <nav class="rail-nav" aria-label="Page">
+        <label class="example-pick">
+          <span class="example-pick-label">Example</span>
+          <select id="example" aria-label="Load an example working"></select>
+        </label>
+        <a href="#method" class="rail-link">How it works</a>
+      </nav>
+    </header>
+
+    <main class="desk">
+      <section class="working" aria-labelledby="working-title">
+        <div class="working-head">
+          <h1 id="working-title">Find the step where your answer changed</h1>
+          <p class="lede">Type your working line by line. Each line shows the <i class="v">x</i> that makes it true.</p>
+        </div>
+
+        <div class="sheet" id="sheet">
+          <ol class="lines" id="editor" aria-label="Your working, one equation per line"></ol>
+          <svg class="thread" id="thread" aria-hidden="true" focusable="false"></svg>
+        </div>
+
+        <div class="sheet-tools">
+          <button type="button" class="btn" id="add-line">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10" /></svg>
+            Add a line
+          </button>
+          <button type="button" class="btn btn-quiet" id="clear">Clear</button>
+          <p class="source" id="source"></p>
+        </div>
+      </section>
+
+      <section class="analysis" id="analysis" aria-labelledby="analysis-title">
+        <h2 id="analysis-title" class="visually-hidden">What the working shows</h2>
+        <div id="analysis-body"></div>
+        <p class="visually-hidden" id="announce" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div class="method-inner">
+        <h2 id="method-title">How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>It checks every line</h3>
+            <p>Each line is solved exactly, with fractions kept as fractions. The first line whose value differs from the line above is where the working changed.</p>
+          </li>
+          <li>
+            <h3>It replays 28 known beliefs on your line</h3>
+            <p>Each belief is written as a rule a computer can run, taken from published research on algebra errors (Booth et al., 2014) and matched to the Eedi Misconceptions Graph. A belief counts only if running it on your previous line gives your next line.</p>
+          </li>
+          <li>
+            <h3>When two beliefs fit, it asks first</h3>
+            <p>Different beliefs can produce the same line. Misstep then picks one short question on which they predict different answers, and your answer decides.</p>
+          </li>
+        </ol>
+
+        <h3 class="evidence-title">How well it tells beliefs apart</h3>
+        <p class="evidence-note">Measured on 5,543 simulated student lines generated from the same 28 rules. This shows the evidence can separate the beliefs; it is not a classroom study.</p>
+        <dl class="evidence" id="evidence"></dl>
+
+        <h3 class="evidence-title">What it does not do yet</h3>
+        <ul class="limits">
+          <li>Only linear equations in one unknown. Squares, two unknowns and inequalities are reported as not checked.</li>
+          <li>On 10 worked solutions from published research, the first version found every wrong line but named the right belief in 2 of 8. After adding the missing beliefs it names 7 of 8; that second number was tuned on the same examples.</li>
+          <li>A belief nobody has written down yet will not be recognised. Misstep says so instead of guessing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Nothing you type leaves this page: there is no account, no server and no AI model. Fonts: Atkinson Hyperlegible Next, Barlow Condensed and STIX Two (SIL Open Font License). Misconception IDs from the Eedi Misconceptions Graph v1.0 (CC BY 4.0).</p>
+    </footer>
+
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>
