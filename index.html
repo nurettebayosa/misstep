@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Misstep: find the step where the answer changed</title>
     <meta name="description" content="Type your working for a linear equation. Misstep finds the first line that changes the answer, shows the belief behind it, and asks one question when two beliefs fit. Nothing leaves your browser." />
-    <meta name="theme-color" content="#0F1E33" />
+    <meta name="theme-color" content="#0F1E33" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#060D19" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -20,7 +21,7 @@
           <path d="M21 16v13" />
           <circle class="mark-pen" cx="21" cy="16" r="5.5" />
         </svg>
-        <span>Misstep</span>
+        <span translate="no">Misstep</span>
       </a>
       <nav class="rail-nav" aria-label="Page">
         <label class="example-pick">
@@ -35,7 +36,7 @@
       <section class="working" aria-labelledby="working-title">
         <div class="working-head">
           <h1 id="working-title">Find the step where your answer changed</h1>
-          <p class="lede">Type your working line by line. Each line shows the <i class="v">x</i> that makes it true.</p>
+          <p class="lede">Type your working line by line. Each line shows the value that makes it true.</p>
         </div>
 
         <div class="sheet" id="sheet">
@@ -79,8 +80,8 @@
         </ol>
 
         <h3 class="evidence-title">How well it tells beliefs apart</h3>
-        <p class="evidence-note">Measured on 5,543 simulated student lines generated from the same 28 rules. This shows the evidence can separate the beliefs; it is not a classroom study.</p>
-        <dl class="evidence" id="evidence"></dl>
+        <p class="evidence-note">Measured on 5,543 simulated student lines generated from the same 28 beliefs, each a runnable rule tied to published error research. This shows the evidence can separate the beliefs; it is not a classroom study.</p>
+        <div class="evidence" id="evidence"></div>
 
         <h3 class="evidence-title">What it does not do yet</h3>
         <ul class="limits">

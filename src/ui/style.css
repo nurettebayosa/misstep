@@ -56,6 +56,10 @@
   --shell-rule: #2a4364;
   --shell-control-edge: #4d6a8f;
   --field: #f7f9fb;
+  --shell-focus: #8db4ff;
+  --select: #cfe0ff;
+  --pen-casing: #14202e;
+  --on-shell-strong: #ffffff;
 
   --font-text: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
   --font-num: "Barlow Condensed", "Arial Narrow", sans-serif;
@@ -78,18 +82,20 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --canvas: #0b1626;
-    --surface: #122238;
+    --canvas: #13213a;
+    --surface: #1c2e4a;
     --ink: #e8eef5;
-    --ink-muted: #9fb0c4;
-    --rule: #263a55;
+    --ink-muted: #a7b6c9;
+    --rule: #304868;
     --field-edge: #6f84a0;
     --thread: #9fb0c4;
     --pen-ink: #ffd23f;
-    --pen-wash: #3a3214;
+    --pen-wash: #4d4012;
     --focus: #8db4ff;
-    --shell: #08111f;
-    --shell-raised: #13243c;
+    --shell: #060d19;
+    --shell-raised: #122239;
+    --shell-focus: #8db4ff;
+    --pen-casing: #060d19;
   }
   .analysis {
     border: 1px solid var(--rule);
@@ -104,6 +110,9 @@
 
 html {
   overflow-x: clip;
+  scroll-padding-top: 88px; /* the sticky rail never covers a focused line or an anchor */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(29, 95, 209, 0.15);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
@@ -124,7 +133,7 @@ body {
 }
 
 ::selection {
-  background: var(--pen);
+  background: var(--select);
   color: var(--on-pen);
 }
 
@@ -167,8 +176,9 @@ p {
   left: var(--s4);
   top: -48px;
   z-index: 10;
-  background: var(--pen);
+  background: var(--on-shell);
   color: var(--on-pen);
+  outline: 2px solid var(--focus);
   padding: var(--s2) var(--s3);
   border-radius: var(--radius);
   font-weight: 700;
@@ -265,7 +275,11 @@ p {
   white-space: nowrap;
 }
 .rail-link:hover {
-  text-decoration-color: var(--pen);
+  text-decoration-color: var(--on-shell);
+}
+.rail :focus-visible,
+.analysis :focus-visible {
+  outline-color: var(--shell-focus);
 }
 
 /* ---------- desk: two panes that become one column ---------- */
@@ -340,6 +354,40 @@ h1 {
   text-align: center;
 }
 
+.field {
+  position: relative;
+  min-width: 0;
+  display: block;
+}
+.typeset {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: var(--s2) var(--s3);
+  border: 1px solid transparent;
+  font-size: 19px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  visibility: hidden;
+}
+.typeset > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+.typeset .v {
+  font-size: 1.12em;
+}
+.line.has-typeset:not(:focus-within) .typeset {
+  visibility: visible;
+}
+.line.has-typeset:not(:focus-within) input {
+  color: transparent;
+}
 .line input {
   width: 100%;
   min-width: 0;
@@ -452,6 +500,19 @@ h1 {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.thread .casing,
+.thread .circle-casing {
+  fill: none;
+  stroke: var(--pen-casing);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.thread .casing {
+  stroke-width: 5.5;
+}
+.thread .circle-casing {
+  stroke-width: 6.5;
+}
 .thread .knot {
   fill: var(--surface);
   stroke: var(--thread);
@@ -465,7 +526,7 @@ h1 {
 .thread .circle {
   fill: none;
   stroke: var(--pen);
-  stroke-width: 3;
+  stroke-width: 4;
   stroke-linecap: round;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -532,15 +593,23 @@ h1 {
   border-color: var(--rule);
   color: var(--ink);
 }
-.btn-pen {
-  background: var(--pen);
-  border-color: var(--pen);
+.btn-primary {
+  background: var(--on-shell);
+  border-color: var(--on-shell);
   color: var(--on-pen);
 }
-.btn-pen:hover {
-  border-color: var(--on-pen);
+.btn-primary:hover {
+  background: var(--on-shell-strong);
+  border-color: var(--on-shell-strong);
 }
 
+.btn-inline {
+  min-height: 44px;
+  padding: 0 var(--s2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--ink);
+}
 .source {
   flex-basis: 100%;
   font-size: 14px;
@@ -573,7 +642,7 @@ h1 {
   outline: none;
 }
 .analysis h3:focus-visible {
-  outline: 2px solid var(--pen);
+  outline: 2px solid var(--shell-focus);
   outline-offset: 4px;
 }
 
@@ -607,6 +676,7 @@ h1 {
 }
 
 .label {
+  margin: 0;
   font-family: var(--font-num);
   font-size: 16px;
   font-weight: 700;
@@ -615,9 +685,6 @@ h1 {
   margin-bottom: var(--s2);
 }
 
-.pen {
-  color: var(--pen);
-}
 
 .score {
   font-family: var(--font-num);
@@ -657,6 +724,10 @@ h1 {
   color: var(--on-shell-muted);
 }
 
+.fromto {
+  font-size: 22px;
+  color: var(--on-shell);
+}
 .belief {
   font-size: 19px;
   line-height: 1.4;
@@ -718,6 +789,24 @@ h1 {
 }
 .contrast .no span {
   color: var(--on-shell-muted);
+}
+
+.a-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--on-shell);
+  border-color: var(--shell-control-edge);
+}
+.btn-ghost:hover {
+  border-color: var(--on-shell);
+}
+.analysis .label:focus {
+  outline: none;
 }
 
 .practice {
@@ -787,7 +876,8 @@ h1 {
 }
 .probe .err {
   flex-basis: 100%;
-  color: var(--pen);
+  color: var(--on-shell);
+  font-weight: 700;
   font-size: 15px;
 }
 .candidates {
@@ -864,45 +954,68 @@ h1 {
 }
 .evidence {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: var(--s4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--s6);
+}
+.ev-group {
   margin: 0;
-}
-.evidence div {
-  padding: var(--s4);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
   display: grid;
-  gap: var(--s1);
+  gap: var(--s3);
+  align-content: start;
 }
-.evidence dt {
+.ev-group h4 {
+  margin: 0;
+  font-size: 18px;
+}
+.ev-group figcaption p {
+  margin-top: var(--s1);
   color: var(--ink-muted);
   font-size: 15px;
-  order: 2;
 }
-.evidence dd {
+.bars {
+  list-style: none;
   margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s3);
+}
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "label value" "track track";
+  gap: var(--s1) var(--s3);
+  align-items: baseline;
+}
+.bar-label {
+  grid-area: label;
+  font-size: 15px;
+}
+.bar-value {
+  grid-area: value;
   font-family: var(--font-num);
   font-weight: 700;
-  font-size: 34px;
-  line-height: 1.1;
+  font-size: 26px;
   font-variant-numeric: tabular-nums;
-  order: 1;
+  line-height: 1;
 }
-.evidence .bar {
-  order: 3;
-  height: 6px;
-  border-radius: 3px;
+.bar-track {
+  grid-area: track;
+  height: 10px;
+  border-radius: 2px;
   background: var(--rule);
   overflow: hidden;
 }
-.evidence .bar i {
+.bar-fill {
   display: block;
   height: 100%;
   background: var(--ink);
 }
-.evidence .bar i.vs {
+.bars li.quiet .bar-fill {
   background: var(--ink-muted);
+}
+.bars li.quiet .bar-value,
+.bars li.quiet .bar-label {
+  color: var(--ink-muted);
 }
 
 .limits {
@@ -927,6 +1040,9 @@ h1 {
 
 /* phones: tighter margin column, rail wraps */
 @media (max-width: 560px) {
+  html {
+    scroll-padding-top: 16px; /* the rail is not sticky on phones */
+  }
   :root {
     --margin-col: 116px;
   }
@@ -934,7 +1050,8 @@ h1 {
     grid-template-columns: 28px minmax(0, 1fr) var(--margin-col);
     padding-left: var(--s1);
   }
-  .line input {
+  .line input,
+  .typeset {
     font-size: 17px;
     padding: var(--s2);
   }

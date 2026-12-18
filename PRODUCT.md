@@ -21,6 +21,9 @@ Diagnosis is executable, not guessed: 28 mis-rules drawn from published error re
 ## Operating Context
 Used on a phone or laptop next to a paper exercise book or a homework sheet; the student types the lines they wrote. Teachers may project it in class. Judges open it on a laptop, often in a split screen next to the Devpost page.
 
+## Use scene and theme
+(Inferred.) Students often practise on a phone in the evening, at home, in low light; teachers project in daylit classrooms; judges use laptops by day. So both schemes ship: light by default, dark when the device asks for it. In dark mode the working sheet stays lighter than the dark analysis studio, keeping the same structure.
+
 ## Capabilities and Constraints
 - Linear equations in one unknown (any single letter), rational numbers, brackets, simple fractions. Anything else is reported as not supported yet, honestly.
 - Engine: src/session.ts (analyze → startProbing → needsProbe/nextProbe/answerProbe → result), 78 tests.

@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T04:40:38+00:00",
+  "title": "Design System: Misstep",
+  "extensions": {
+    "colorMeta": {
+      "shell": {
+        "role": "neutral",
+        "displayName": "Pitch-Night Shell",
+        "canonical": "#0f1e33",
+        "dark": "#060d19",
+        "tonalRamp": [
+          "#060d19",
+          "#0f1e33",
+          "#17304f",
+          "#2a4364",
+          "#3a5476",
+          "#4d6a8f",
+          "#a9b8cc",
+          "#f2f5f9"
+        ]
+      },
+      "shell-raised": {
+        "role": "neutral",
+        "displayName": "Shell Raised",
+        "canonical": "#17304f",
+        "dark": "#122239",
+        "tonalRamp": [
+          "#060d19",
+          "#0f1e33",
+          "#17304f",
+          "#2a4364",
+          "#3a5476",
+          "#4d6a8f",
+          "#a9b8cc",
+          "#f2f5f9"
+        ]
+      },
+      "shell-rule": {
+        "role": "neutral",
+        "displayName": "Shell Rule",
+        "canonical": "#2a4364",
+        "tonalRamp": [
+          "#060d19",
+          "#0f1e33",
+          "#17304f",
+          "#2a4364",
+          "#3a5476",
+          "#4d6a8f",
+          "#a9b8cc",
+          "#f2f5f9"
+        ]
+      },
+      "shell-edge": {
+        "role": "neutral",
+        "displayName": "Shell Edge",
+        "canonical": "#3a5476",
+        "tonalRamp": [
+          "#060d19",
+          "#0f1e33",
+          "#17304f",
+          "#2a4364",
+          "#3a5476",
+          "#4d6a8f",
+          "#a9b8cc",
+          "#f2f5f9"
+        ]
+      },
+      "shell-control-edge": {
+        "role": "neutral",
+        "displayName": "Shell Control Edge",
+        "canonical": "#4d6a8f",
+        "tonalRamp": [
+          "#060d19",
+          "#0f1e33",
+          "#17304f",
+          "#2a4364",
+          "#3a5476",
+          "#4d6a8f",
+          "#a9b8cc",
+          "#f2f5f9"
+        ]
+      },
+      "on-shell": {
+        "role": "neutral",
+        "displayName": "On-Shell",
+        "canonical": "#f2f5f9",
+        "tonalRamp": [
+          "#060d19",
+          "#0f1e33",
+          "#17304f",
+          "#2a4364",
+          "#3a5476",
+          "#4d6a8f",
+          "#a9b8cc",
+          "#f2f5f9"
+        ]
+      },
+      "on-shell-muted": {
+        "role": "neutral",
+        "displayName": "On-Shell Muted",
+        "canonical": "#a9b8cc",
+        "tonalRamp": [
+          "#060d19",
+          "#0f1e33",
+          "#17304f",
+          "#2a4364",
+          "#3a5476",
+          "#4d6a8f",
+          "#a9b8cc",
+          "#f2f5f9"
+        ]
+      },
+      "shell-focus": {
+        "role": "neutral",
+        "displayName": "Shell Focus",
+        "canonical": "#8db4ff",
+        "tonalRamp": [
+          "#0c2557",
+          "#123a85",
+          "#1d5fd1",
+          "#4a80e0",
+          "#8db4ff",
+          "#b3ccff",
+          "#cfe0ff",
+          "#eef4ff"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#f4f6f8",
+        "dark": "#13213a",
+        "tonalRamp": [
+          "#14202e",
+          "#2b3846",
+          "#556273",
+          "#7d8b9c",
+          "#a9b5c2",
+          "#d5dce4",
+          "#f4f6f8",
+          "#ffffff"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface (the sheet)",
+        "canonical": "#ffffff",
+        "dark": "#1c2e4a",
+        "tonalRamp": [
+          "#14202e",
+          "#2b3846",
+          "#556273",
+          "#7d8b9c",
+          "#a9b5c2",
+          "#d5dce4",
+          "#f4f6f8",
+          "#ffffff"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field",
+        "canonical": "#f7f9fb",
+        "tonalRamp": [
+          "#14202e",
+          "#2b3846",
+          "#556273",
+          "#7d8b9c",
+          "#a9b5c2",
+          "#d5dce4",
+          "#f4f6f8",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14202e",
+        "dark": "#e8eef5",
+        "tonalRamp": [
+          "#14202e",
+          "#2b3846",
+          "#556273",
+          "#7d8b9c",
+          "#a9b5c2",
+          "#d5dce4",
+          "#f4f6f8",
+          "#ffffff"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#556273",
+        "dark": "#a7b6c9",
+        "tonalRamp": [
+          "#14202e",
+          "#2b3846",
+          "#556273",
+          "#7d8b9c",
+          "#a9b5c2",
+          "#d5dce4",
+          "#f4f6f8",
+          "#ffffff"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d5dce4",
+        "dark": "#304868",
+        "tonalRamp": [
+          "#14202e",
+          "#2b3846",
+          "#556273",
+          "#7d8b9c",
+          "#a9b5c2",
+          "#d5dce4",
+          "#f4f6f8",
+          "#ffffff"
+        ]
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "#7d8b9c",
+        "dark": "#6f84a0",
+        "tonalRamp": [
+          "#14202e",
+          "#2b3846",
+          "#556273",
+          "#7d8b9c",
+          "#a9b5c2",
+          "#d5dce4",
+          "#f4f6f8",
+          "#ffffff"
+        ]
+      },
+      "thread": {
+        "role": "neutral",
+        "displayName": "Thread",
+        "canonical": "#556273",
+        "dark": "#9fb0c4",
+        "tonalRamp": [
+          "#14202e",
+          "#2b3846",
+          "#556273",
+          "#7d8b9c",
+          "#a9b5c2",
+          "#d5dce4",
+          "#f4f6f8",
+          "#ffffff"
+        ]
+      },
+      "telestrator-yellow": {
+        "role": "primary",
+        "displayName": "Telestrator Yellow",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "#3a2b00",
+          "#7a5a00",
+          "#b38600",
+          "#e6b000",
+          "#ffd23f",
+          "#ffe17a",
+          "#fff3c4",
+          "#fffbea"
+        ]
+      },
+      "pen-wash": {
+        "role": "primary",
+        "displayName": "Pen Wash",
+        "canonical": "#fff3c4",
+        "dark": "#4d4012",
+        "tonalRamp": [
+          "#3a2b00",
+          "#7a5a00",
+          "#b38600",
+          "#e6b000",
+          "#ffd23f",
+          "#ffe17a",
+          "#fff3c4",
+          "#fffbea"
+        ]
+      },
+      "pen-ink": {
+        "role": "primary",
+        "displayName": "Pen Ink",
+        "canonical": "#7a5a00",
+        "dark": "#ffd23f",
+        "tonalRamp": [
+          "#3a2b00",
+          "#7a5a00",
+          "#b38600",
+          "#e6b000",
+          "#ffd23f",
+          "#ffe17a",
+          "#fff3c4",
+          "#fffbea"
+        ]
+      },
+      "on-pen": {
+        "role": "neutral",
+        "displayName": "On-Pen Ink",
+        "canonical": "#14202e",
+        "tonalRamp": [
+          "#14202e",
+          "#2b3846",
+          "#556273",
+          "#7d8b9c",
+          "#a9b5c2",
+          "#d5dce4",
+          "#f4f6f8",
+          "#ffffff"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus",
+        "canonical": "#1d5fd1",
+        "dark": "#8db4ff",
+        "tonalRamp": [
+          "#0c2557",
+          "#123a85",
+          "#1d5fd1",
+          "#4a80e0",
+          "#8db4ff",
+          "#b3ccff",
+          "#cfe0ff",
+          "#eef4ff"
+        ]
+      },
+      "select": {
+        "role": "neutral",
+        "displayName": "Selection",
+        "canonical": "#cfe0ff",
+        "tonalRamp": [
+          "#0c2557",
+          "#123a85",
+          "#1d5fd1",
+          "#4a80e0",
+          "#8db4ff",
+          "#b3ccff",
+          "#cfe0ff",
+          "#eef4ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one page heading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Method section heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Analysis panel verdict."
+      },
+      "working": {
+        "displayName": "Working",
+        "purpose": "Equations in the sheet, proof rows, beliefs, practice, probe input."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Sources, meta, issue text, footer."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Margin values and line numbers, tabular."
+      },
+      "numeral-score": {
+        "displayName": "Score",
+        "purpose": "Scores, bar values, step counters."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Headings of panel blocks, sentence case."
+      },
+      "unknown": {
+        "displayName": "Unknown",
+        "purpose": "The unknown letter only, everywhere."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All entrances: thread and pen-loop draw, chip settle."
+      },
+      {
+        "name": "draw",
+        "value": "0.7s ease-out, 0.1s delay, stroke-dashoffset",
+        "purpose": "Jump and pen loop draw in; only with prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "settle",
+        "value": "0.5s ease-out, from opacity 0.2 and translateY(-4px)",
+        "purpose": "A freshly updated value chip; reduced-motion skips it."
+      },
+      {
+        "name": "control",
+        "value": "background-color 0.15s, border-color 0.15s, transform 0.1s; active scale 0.97",
+        "purpose": "Button feedback."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "one-column",
+        "value": "900px"
+      },
+      {
+        "name": "short-viewport",
+        "value": "max-height 560px (panel unsticks)"
+      }
+    ],
+    "focus": [
+      {
+        "name": "light",
+        "value": "2px solid #1d5fd1, offset 2px (0 on working inputs)"
+      },
+      {
+        "name": "shell",
+        "value": "2px solid #8db4ff"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default outlined action on the light side (Add a line).",
+      "html": "<button class=\"ds-btn\"><svg viewBox=\"0 0 16 16\"><path d=\"M8 3v10M3 8h10\"/></svg>Add a line</button>",
+      "css": ":host{--shell:#0f1e33;--shell-raised:#17304f;--on-shell:#f2f5f9;--on-shell-muted:#a9b8cc;--shell-control-edge:#4d6a8f;--shell-focus:#8db4ff;--surface:#fff;--ink:#14202e;--ink-muted:#556273;--rule:#d5dce4;--field-edge:#7d8b9c;--thread:#556273;--pen:#ffd23f;--pen-wash:#fff3c4;--on-pen:#14202e;--focus:#1d5fd1;--field:#f7f9fb;--radius:6px;font-family:'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink)} .ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--field-edge);border-radius:var(--radius);cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s}.ds-btn:hover{border-color:var(--ink)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Low-emphasis action (Clear).",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Clear</button>",
+      "css": ":host{--shell:#0f1e33;--shell-raised:#17304f;--on-shell:#f2f5f9;--on-shell-muted:#a9b8cc;--shell-control-edge:#4d6a8f;--shell-focus:#8db4ff;--surface:#fff;--ink:#14202e;--ink-muted:#556273;--rule:#d5dce4;--field-edge:#7d8b9c;--thread:#556273;--pen:#ffd23f;--pen-wash:#fff3c4;--on-pen:#14202e;--focus:#1d5fd1;--field:#f7f9fb;--radius:6px;font-family:'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink)} .ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--field-edge);border-radius:var(--radius);cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s}.ds-btn:hover{border-color:var(--ink)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}.ds-btn-quiet{border-color:transparent;background:transparent;color:var(--ink-muted)}.ds-btn-quiet:hover{border-color:var(--rule);color:var(--ink)}"
+    },
+    {
+      "name": "Pen Button",
+      "kind": "button",
+      "refersTo": "button-pen",
+      "description": "Primary action inside the analysis panel; white on the shell, never yellow.",
+      "html": "<div class=\"ds-shell\"><button class=\"ds-btn ds-btn-primary\">Fix line 3</button></div>",
+      "css": ":host{--shell:#0f1e33;--shell-raised:#17304f;--on-shell:#f2f5f9;--on-shell-muted:#a9b8cc;--shell-control-edge:#4d6a8f;--shell-focus:#8db4ff;--surface:#fff;--ink:#14202e;--ink-muted:#556273;--rule:#d5dce4;--field-edge:#7d8b9c;--thread:#556273;--pen:#ffd23f;--pen-wash:#fff3c4;--on-pen:#14202e;--focus:#1d5fd1;--field:#f7f9fb;--radius:6px;font-family:'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink)} .ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--field-edge);border-radius:var(--radius);cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s}.ds-btn:hover{border-color:var(--ink)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}.ds-shell{background:var(--shell);color:var(--on-shell);padding:24px;border-radius:var(--radius)}.ds-btn-primary{background:var(--on-shell);border-color:var(--on-shell);color:var(--on-pen)}.ds-btn-primary:hover{background:#fff;border-color:#fff}.ds-shell .ds-btn:focus-visible{outline-color:var(--shell-focus)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on the shell (Work it here).",
+      "html": "<div class=\"ds-shell\"><button class=\"ds-btn ds-btn-ghost\">Work it here</button></div>",
+      "css": ":host{--shell:#0f1e33;--shell-raised:#17304f;--on-shell:#f2f5f9;--on-shell-muted:#a9b8cc;--shell-control-edge:#4d6a8f;--shell-focus:#8db4ff;--surface:#fff;--ink:#14202e;--ink-muted:#556273;--rule:#d5dce4;--field-edge:#7d8b9c;--thread:#556273;--pen:#ffd23f;--pen-wash:#fff3c4;--on-pen:#14202e;--focus:#1d5fd1;--field:#f7f9fb;--radius:6px;font-family:'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink)} .ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--field-edge);border-radius:var(--radius);cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s}.ds-btn:hover{border-color:var(--ink)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}.ds-shell{background:var(--shell);color:var(--on-shell);padding:24px;border-radius:var(--radius)}.ds-btn-ghost{background:transparent;color:var(--on-shell);border-color:var(--shell-control-edge)}.ds-btn-ghost:hover{border-color:var(--on-shell)}.ds-shell .ds-btn:focus-visible{outline-color:var(--shell-focus)}"
+    },
+    {
+      "name": "Working Sheet with Thread",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "Signature: numbered lines, margin values, the graphite thread, the yellow jump and the pen loop around the line that changed the answer.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-line\"><span class=\"ds-no\">1</span><input class=\"ds-in\" value=\"3x + 3 = 12\"><span class=\"ds-val\"><i class=\"ds-v\">x</i>&nbsp;=&nbsp;3</span></div><div class=\"ds-line ds-changed\"><span class=\"ds-no\">2</span><input class=\"ds-in\" value=\"3x = 12 + 3\"><span class=\"ds-val\"><span class=\"ds-chip\"><i class=\"ds-v\">x</i>&nbsp;=&nbsp;5</span></span></div><svg class=\"ds-thread\" viewBox=\"0 0 400 104\" preserveAspectRatio=\"none\"><path d=\"M286 26V52H296V78\" fill=\"none\" stroke=\"#ffd23f\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"286\" cy=\"26\" r=\"4\" fill=\"#fff\" stroke=\"#556273\" stroke-width=\"2\"/><circle cx=\"296\" cy=\"78\" r=\"5\" fill=\"#ffd23f\" stroke=\"#14202e\" stroke-width=\"1.5\"/><path d=\"M140 52C240 50 250 102 150 106S45 84 60 66S120 50 170 54\" fill=\"none\" stroke=\"#ffd23f\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg></div>",
+      "css": ":host{--shell:#0f1e33;--shell-raised:#17304f;--on-shell:#f2f5f9;--on-shell-muted:#a9b8cc;--shell-control-edge:#4d6a8f;--shell-focus:#8db4ff;--surface:#fff;--ink:#14202e;--ink-muted:#556273;--rule:#d5dce4;--field-edge:#7d8b9c;--thread:#556273;--pen:#ffd23f;--pen-wash:#fff3c4;--on-pen:#14202e;--focus:#1d5fd1;--field:#f7f9fb;--radius:6px;font-family:'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink)} .ds-sheet{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:8px 0;max-width:420px}.ds-line{display:grid;grid-template-columns:40px minmax(0,1fr) 110px;align-items:center;min-height:52px;padding-left:8px}.ds-line+.ds-line{border-top:1px solid var(--rule)}.ds-no{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:15px;color:var(--ink-muted);text-align:center;font-variant-numeric:tabular-nums}.ds-in{font:inherit;font-size:19px;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:var(--radius);padding:8px 12px;min-height:44px;min-width:0}.ds-in:hover{border-color:var(--rule)}.ds-in:focus-visible{outline:2px solid var(--focus);outline-offset:0}.ds-changed .ds-in{background:var(--pen-wash)}.ds-val{position:relative;z-index:1;text-align:right;padding-right:16px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:19px;font-variant-numeric:tabular-nums}.ds-chip{padding:0 4px;border-radius:3px}.ds-changed .ds-chip{background:var(--pen);color:var(--on-pen)}.ds-v{font-family:'STIX Two Text','Cambria Math',serif;font-style:italic;font-size:1.08em}.ds-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}"
+    },
+    {
+      "name": "Proof Row",
+      "kind": "card",
+      "refersTo": "proof-row",
+      "description": "Diagnosis proof: the line a belief produces beside the student's line; the match is outlined in yellow.",
+      "html": "<div class=\"ds-shell\"><p class=\"ds-label\">The proof</p><div class=\"ds-proof\"><div class=\"ds-row\" data-match><span class=\"ds-who\">That belief gives</span><span class=\"ds-eq\">3<i class=\"ds-v\">x</i> = 12 + 3</span></div><div class=\"ds-row\"><span class=\"ds-who\">Your line 3</span><span class=\"ds-eq\">3<i class=\"ds-v\">x</i> = 12 + 3</span></div></div></div>",
+      "css": ":host{--shell:#0f1e33;--shell-raised:#17304f;--on-shell:#f2f5f9;--on-shell-muted:#a9b8cc;--shell-control-edge:#4d6a8f;--shell-focus:#8db4ff;--surface:#fff;--ink:#14202e;--ink-muted:#556273;--rule:#d5dce4;--field-edge:#7d8b9c;--thread:#556273;--pen:#ffd23f;--pen-wash:#fff3c4;--on-pen:#14202e;--focus:#1d5fd1;--field:#f7f9fb;--radius:6px;font-family:'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink)} .ds-shell{background:var(--shell);color:var(--on-shell);padding:24px;border-radius:var(--radius)}.ds-label{margin:0 0 8px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:16px;font-weight:700;letter-spacing:.02em;color:var(--on-shell-muted)}.ds-proof{display:grid;gap:8px}.ds-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 16px;background:var(--shell-raised);border-radius:var(--radius)}.ds-row[data-match]{outline:2px solid var(--pen);outline-offset:-2px}.ds-who{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:15px;color:var(--on-shell-muted)}.ds-eq{font-size:19px}.ds-v{font-family:'STIX Two Text','Cambria Math',serif;font-style:italic;font-size:1.08em}"
+    },
+    {
+      "name": "Analysis Panel Verdict",
+      "kind": "card",
+      "refersTo": "analysis-panel",
+      "description": "The studio panel head: Title verdict, scoreboard from/to line, belief lead.",
+      "html": "<section class=\"ds-shell ds-panel\"><h3 class=\"ds-title\">Line 3 changed the answer</h3><p class=\"ds-fromto\">from <i class=\"ds-v\">x</i> = 3 to <i class=\"ds-v\">x</i> = 5</p><p class=\"ds-belief\"><span class=\"ds-lead\">Line 3 seems to assume that</span>a term keeps its sign when it moves to the other side.</p></section>",
+      "css": ":host{--shell:#0f1e33;--shell-raised:#17304f;--on-shell:#f2f5f9;--on-shell-muted:#a9b8cc;--shell-control-edge:#4d6a8f;--shell-focus:#8db4ff;--surface:#fff;--ink:#14202e;--ink-muted:#556273;--rule:#d5dce4;--field-edge:#7d8b9c;--thread:#556273;--pen:#ffd23f;--pen-wash:#fff3c4;--on-pen:#14202e;--focus:#1d5fd1;--field:#f7f9fb;--radius:6px;font-family:'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink)} .ds-shell{background:var(--shell);color:var(--on-shell);padding:24px;border-radius:var(--radius)}.ds-panel{display:grid;gap:12px;min-height:200px}.ds-title{margin:0;font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.15}.ds-fromto{margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}.ds-belief{margin:0;font-size:19px;line-height:1.4}.ds-lead{display:block;font-size:16px;color:var(--on-shell-muted);margin-bottom:4px}.ds-v{font-family:'STIX Two Text','Cambria Math',serif;font-style:italic;font-size:1.08em;font-weight:400}"
+    },
+    {
+      "name": "Probe Input",
+      "kind": "input",
+      "refersTo": "probe-input",
+      "description": "The separating question: a light field on the shell with the Pen button.",
+      "html": "<div class=\"ds-shell\"><label class=\"ds-pl\"><i class=\"ds-v\">x</i> =<input class=\"ds-pi\" inputmode=\"decimal\"></label> <button class=\"ds-btn ds-btn-primary\">Check my answer</button></div>",
+      "css": ":host{--shell:#0f1e33;--shell-raised:#17304f;--on-shell:#f2f5f9;--on-shell-muted:#a9b8cc;--shell-control-edge:#4d6a8f;--shell-focus:#8db4ff;--surface:#fff;--ink:#14202e;--ink-muted:#556273;--rule:#d5dce4;--field-edge:#7d8b9c;--thread:#556273;--pen:#ffd23f;--pen-wash:#fff3c4;--on-pen:#14202e;--focus:#1d5fd1;--field:#f7f9fb;--radius:6px;font-family:'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink)} .ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--field-edge);border-radius:var(--radius);cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s}.ds-btn:hover{border-color:var(--ink)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}.ds-shell{background:var(--shell);color:var(--on-shell);padding:24px;border-radius:var(--radius)}.ds-pl{display:inline-flex;align-items:center;gap:8px;font-size:19px}.ds-pi{width:9ch;min-height:44px;font:inherit;font-size:19px;color:var(--on-pen);background:var(--field);border:1px solid var(--field);border-radius:var(--radius);padding:0 12px}.ds-pi:focus-visible,.ds-shell .ds-btn:focus-visible{outline:2px solid var(--shell-focus);outline-offset:2px}.ds-btn-primary{background:var(--on-shell);border-color:var(--on-shell);color:var(--on-pen)}.ds-btn-primary:hover{background:#fff}.ds-v{font-family:'STIX Two Text','Cambria Math',serif;font-style:italic}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Replay Desk",
+    "overview": "Misstep treats a student's working the way a match analyst treats a replay. Each line is a frame on a light working sheet; the value that makes each frame true sits in a margin column, and those values are joined by one drawn thread. Where the answer changes, the thread jumps a lane and turns telestrator yellow, and an analyst's pen loop circles the written line. Beside the sheet, a deep pitch-night studio panel gives the diagnosis and puts the proof line next to the student's own.\n\nThe system is a two-material world: a dark broadcast shell (the rail and the analysis panel) and a light paper-like sheet, with white and graphite doing all ordinary work. One accent is reserved for one event. Type is split by job: a highly legible humanist sans for words, condensed broadcast numerals for every value and score, and a mathematical italic for the unknown letter wherever it appears. It refuses the chat tutor with a mascot and the red-pen worksheet: no red, no blame marks, no glass, no gradients, no shadows.\n\nDark mode keeps the same structure. The shell goes near-black, the sheet becomes a lighter navy so it still reads as the lighter layer, and the yellow stays the same.",
+    "keyCharacteristics": [
+      "One accent, used only where the answer changed.",
+      "The thread and pen loop are the signature; they are drawn from real line boxes, not decoration.",
+      "Every number in condensed tabular numerals; every unknown in STIX italic.",
+      "Flat: hairline rules and tonal layers, no shadows.",
+      "6px corners throughout, 44px minimum targets."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Telestrator yellow marks only the place where the answer changed (and the wordmark that depicts that break). Buttons, links, headings and states never borrow it; the primary button is white on the shell, not yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Beside Yellow Rule",
+        "body": "On light surfaces the yellow never carries meaning alone: the changed chip sets ink on yellow, the changed knot has an ink outline, and the circled line sits on Pen Wash. Yellow on white is 1.44:1 and is never used for text.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Red Rule",
+        "body": "Nothing is marked wrong in red. A misstep is a change in the answer, shown in yellow, never a grade.",
+        "section": "colors"
+      },
+      {
+        "name": "The Unknown Is Italic Rule",
+        "body": "Every occurrence of the unknown letter, in the sheet, margin, panel and method text, is set in STIX Two Text Italic. Numbers and operators never are.",
+        "section": "typography"
+      },
+      {
+        "name": "The Scoreboard Numeral Rule",
+        "body": "Any value a reader compares (margin values, line numbers, scores, percentages) is Barlow Condensed with tabular figures, so columns never jitter as values update.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tone Not Shadow Rule",
+        "body": "A layer is lifted by a lighter tone or a hairline, never by a box-shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reserve Telestrator Yellow (#ffd23f) for the jump, the changed knot, the pen loop, the changed chip and the matching proof row.",
+      "Do pair yellow with ink on light surfaces: ink text on the chip, ink outline on the knot, Pen Wash (#fff3c4) under the circled line.",
+      "Do set every comparable number in Barlow Condensed with tabular figures, and every unknown in STIX Two Text Italic.",
+      "Do keep the shell for the rail and the analysis; keep the working on the lighter sheet in both schemes.",
+      "Do use the 4/8 spacing scale (--s1 to --s8), 6px corners, and 44px minimum targets.",
+      "Do separate layers with tone and 1px rules.",
+      "Do put the proof line next to every diagnosis."
+    ],
+    "donts": [
+      "Don't use yellow for buttons, links, headings, focus or general emphasis.",
+      "Don't use red, crosses in red, or any grading colour for a misstep.",
+      "Don't add box-shadows, glass, blur or gradients.",
+      "Don't set yellow text on white or canvas (1.44:1).",
+      "Don't draw the thread or loop as ornament: they must come from real line positions and real values.",
+      "Don't set numbers in the text face or the unknown in upright type.",
+      "Don't add eyebrows or kickers above headings; block labels are headings in their own right, in sentence case."
+    ]
+  }
+}

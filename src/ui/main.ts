@@ -36,6 +36,15 @@ const sourceNote = $<HTMLParagraphElement>("#source");
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+/** The student's own text, as written, with the unknown in maths italic and true minus and times signs. */
+function typesetLine(text: string, unknown: string): string {
+  const u = unknown.toLowerCase();
+  return esc(text)
+    .replace(/-/g, "\u2212")
+    .replace(/\*/g, "\u00d7")
+    .replace(/[a-zA-Z]/g, (c) => (c.toLowerCase() === u ? `<i class="v">${c}</i>` : c));
+}
+
 /** Equation text from the engine (only the letter x is a variable there) with the student's letter in maths italic. */
 function eqHtml(text: string, unknown: string): string {
   return esc(text)
@@ -51,6 +60,8 @@ function valueHtml(s: Sol, u: string): string {
   return s.kind === "all" ? `every <i class="v">${esc(u)}</i>` : `no <i class="v">${esc(u)}</i>`;
 }
 
+const lowerFirst = (t: string) => (/^[A-Z](?=[a-z\s])/.test(t) ? t[0]!.toLowerCase() + t.slice(1) : t);
+
 function hash(s: string): number {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
@@ -64,6 +75,7 @@ interface Row {
   input: HTMLInputElement;
   value: HTMLSpanElement;
   issue: HTMLParagraphElement;
+  typeset: HTMLSpanElement;
   last: string;
 }
 const rows: Row[] = [];
@@ -80,15 +92,29 @@ function makeRow(text: string): Row {
   input.autocomplete = "off";
   input.setAttribute("autocapitalize", "off");
   input.value = text;
+  input.setAttribute("translate", "no");
+  const typeset = document.createElement("span");
+  typeset.className = "typeset";
+  typeset.setAttribute("aria-hidden", "true");
+  const field = document.createElement("span");
+  field.className = "field";
+  field.append(input, typeset);
   const value = document.createElement("span");
   value.className = "value";
   const issue = document.createElement("p");
   issue.className = "issue-text";
   issue.hidden = true;
-  li.append(no, input, value, issue);
-  const row: Row = { li, input, value, issue, last: "" };
+  li.append(no, field, value, issue);
+  const row: Row = { li, input, value, issue, typeset, last: "" };
 
-  input.addEventListener("input", schedule);
+  input.addEventListener("input", () => {
+    lastEdit = { row, at: performance.now() };
+    schedule();
+  });
+  input.addEventListener("blur", () => {
+    if (lastEdit.row === row) lastEdit = { row: null, at: 0 };
+    schedule();
+  });
   input.addEventListener("keydown", (e) => onKey(e, row));
   return row;
 }
@@ -97,7 +123,8 @@ function renumber() {
   rows.forEach((r, i) => {
     (r.li.querySelector(".line-no") as HTMLElement).textContent = String(i + 1);
     r.input.setAttribute("aria-label", i === 0 ? "Line 1, the equation to solve" : `Line ${i + 1} of your working`);
-    r.input.placeholder = i === 0 ? "e.g. 3(x + 2) = 15" : i === 1 ? "your first step" : "";
+    r.input.placeholder = i === 0 ? "e.g. 3(x + 2) = 15\u2026" : i === 1 ? "your first step\u2026" : "";
+    r.input.name = `line-${i + 1}`;
     r.issue.id = `issue-${i}`;
   });
   addBtn.disabled = rows.length >= MAX_LINES;
@@ -122,6 +149,9 @@ function setLines(lines: string[]) {
   while (rows.length) removeRow(0);
   (lines.length ? lines : [""]).slice(0, MAX_LINES).forEach((l, i) => insertRow(i, l));
   probe = null;
+  shownMisstep = null;
+  shownTo = null;
+  lastEdit = { row: null, at: 0 };
   run();
 }
 
@@ -153,10 +183,42 @@ addBtn.addEventListener("click", () => {
   const r = insertRow(rows.length);
   r.input.focus();
 });
+const STORE = "misstep:working";
+function save() {
+  try {
+    const lines = rows.map((r) => r.input.value);
+    if (lines.some((l) => l.trim())) localStorage.setItem(STORE, JSON.stringify({ lines, example: exampleSelect.value }));
+    else localStorage.removeItem(STORE);
+  } catch {
+    /* private mode: nothing is kept, the page still works */
+  }
+}
+
+/** Replace the working, keeping one step of undo when the student's own lines would be lost. */
+function replaceWorking(lines: string[], note: string) {
+  const before = rows.map((r) => r.input.value);
+  const filledBefore = before.filter((l) => l.trim()).join("\n");
+  const ownWork = filledBefore !== "" && !EXAMPLES.some((e) => e.lines.join("\n") === filledBefore);
+  setLines(lines);
+  sourceNote.textContent = note;
+  if (ownWork) {
+    const undo = document.createElement("button");
+    undo.type = "button";
+    undo.className = "btn btn-quiet btn-inline";
+    undo.textContent = "Undo";
+    undo.addEventListener("click", () => {
+      exampleSelect.value = "";
+      sourceNote.textContent = "";
+      setLines(before);
+      rows[rows.length - 1]!.input.focus();
+    });
+    sourceNote.append(note ? " " : "", "Your working was replaced. ", undo);
+  }
+}
+
 $<HTMLButtonElement>("#clear").addEventListener("click", () => {
   exampleSelect.value = "";
-  sourceNote.textContent = "";
-  setLines([""]);
+  replaceWorking([""], "");
   rows[0]!.input.focus();
 });
 
@@ -173,8 +235,7 @@ exampleSelect.append(blank);
 exampleSelect.addEventListener("change", () => {
   const ex = EXAMPLES.find((e) => e.id === exampleSelect.value);
   if (!ex) return;
-  sourceNote.textContent = ex.source;
-  setLines(ex.lines);
+  replaceWorking(ex.lines, ex.source);
 });
 
 // ---------- analysis ----------
@@ -185,7 +246,13 @@ function schedule() {
   timer = window.setTimeout(run, 180);
 }
 
-let probe: { key: string; state: ProbeState; question: ProbeQuestion | null } | null = null;
+let probe: { key: string; state: ProbeState; question: ProbeQuestion | null; step: number } | null = null;
+/** The line being typed is not judged until Enter, leaving it, or a pause (Shute, 2008: feedback without intrusion). */
+let lastEdit: { row: Row | null; at: number } = { row: null, at: 0 };
+const PAUSE_MS = 1200;
+/** The line number of the last misstep shown, so a repair can be acknowledged. */
+let shownMisstep: number | null = null;
+let shownTo: string | null = null;
 let current: Analysis | null = null;
 
 function lineSolutions(texts: string[], unknown: string): (Sol | null)[] {
@@ -201,7 +268,18 @@ function lineSolutions(texts: string[], unknown: string): (Sol | null)[] {
 
 function run() {
   const texts = rows.map((r) => r.input.value);
-  const filled = texts.map((t, i) => ({ t: t.trim(), i })).filter((x) => x.t);
+  const typing = lastEdit.row && document.activeElement === lastEdit.row.input && performance.now() - lastEdit.at < PAUSE_MS ? rows.indexOf(lastEdit.row) : -1;
+  let pending = -1;
+  if (typing >= 0 && texts[typing]!.trim()) {
+    try {
+      parseEq(texts[typing]!, unknownOf(texts.filter((t) => t.trim()).join(" ")));
+    } catch {
+      pending = typing; // still being written: judge it after the pause
+      window.clearTimeout(timer);
+      timer = window.setTimeout(run, PAUSE_MS - (performance.now() - lastEdit.at) + 20);
+    }
+  }
+  const filled = texts.map((t, i) => ({ t: t.trim(), i })).filter((x) => x.t && x.i !== pending);
   let unknown = "x";
   try {
     unknown = unknownOf(filled.map((f) => f.t).join(" "));
@@ -226,17 +304,22 @@ function run() {
     if (msg) r.input.setAttribute("aria-describedby", r.issue.id);
     else r.input.removeAttribute("aria-describedby");
     r.input.setAttribute("aria-invalid", msg ? "true" : "false");
+    r.typeset.innerHTML = `<span>${typesetLine(r.input.value, unknown)}</span>`;
+    r.li.classList.toggle("has-typeset", r.input.value.trim() !== "");
     if (text !== r.last) {
       r.value.dataset.kind = s ? "one" : r.input.value.trim() ? "issue" : "none";
       r.value.innerHTML = s
         ? `<span class="value-chip" data-fresh>${valueHtml(s, unknown)}</span><span class="visually-hidden">, true when ${esc(text)}</span>`
-        : r.input.value.trim()
-          ? `<span>not read</span>`
-          : "";
-      r.last = text;
+        : i === pending
+          ? `<span aria-hidden="true">\u2026</span>`
+          : r.input.value.trim()
+            ? `<span>not read</span>`
+            : "";
+      r.last = i === pending ? "\u2026" : text;
     }
   });
 
+  save();
   fitMargin();
   drawThread(sols, wrongRow);
   renderAnalysis(a, unknown, wrongRow);
@@ -300,6 +383,8 @@ function drawThread(sols: (Sol | null)[], wrongRow: number) {
         const mid = (prev.y + p.y) / 2;
         const nx = track === x0 ? x0 + shift : x0;
         const isPen = i === wrongRow;
+        // a dark casing under the yellow keeps the mark visible on the light sheet (WCAG 1.4.11)
+        if (isPen) threadSvg.append(svgEl("path", { class: "casing", d: `M${prev.x} ${prev.y}V${mid}H${nx}V${p.y}` }));
         const path = svgEl("path", {
           class: isPen ? "jump" : "run",
           d: `M${prev.x} ${prev.y}V${mid}H${nx}V${p.y}`,
@@ -331,7 +416,7 @@ function drawThread(sols: (Sol | null)[], wrongRow: number) {
     // circle the written line itself, leaving the margin and its thread clear
     const li = rows[wrongRow]!.li.getBoundingClientRect();
     const inp = rows[wrongRow]!.input.getBoundingClientRect();
-    const left = li.left + 4;
+    const left = inp.left - 4;
     const right = Math.min(inp.right, box.left + x0 - 14);
     const cx = (left + right) / 2 - box.left;
     const cy = li.top - box.top + Math.min(li.height, 52) / 2;
@@ -339,11 +424,13 @@ function drawThread(sols: (Sol | null)[], wrongRow: number) {
     const ry = Math.min(li.height, 52) / 2 + 2;
     // a hand-drawn loop that overshoots its start, like a pen on a replay
     const d = `M${cx - rx * 0.15} ${cy - ry} C ${cx + rx * 0.9} ${cy - ry * 1.08}, ${cx + rx * 1.04} ${cy + ry * 0.9}, ${cx} ${cy + ry} S ${cx - rx * 1.05} ${cy + ry * 0.2}, ${cx - rx * 0.92} ${cy - ry * 0.45} S ${cx - rx * 0.2} ${cy - ry * 1.1}, ${cx + rx * 0.25} ${cy - ry * 0.98}`;
+    const casing = svgEl("path", { class: `circle-casing${animate ? " draw" : ""}`, d });
     const circle = svgEl("path", { class: `circle${animate ? " draw" : ""}`, d });
-    threadSvg.append(circle);
+    threadSvg.append(casing, circle);
     if (animate) {
-      const len = (circle as SVGPathElement).getTotalLength();
-      circle.style.setProperty("--len", String(Math.ceil(len)));
+      const len = String(Math.ceil((circle as SVGPathElement).getTotalLength()));
+      circle.style.setProperty("--len", len);
+      casing.style.setProperty("--len", len);
     }
   }
 }
@@ -375,7 +462,7 @@ function renderAnalysis(a: Analysis, u: string, wrongRow: number) {
         <p class="a-sub">Type it on line 1, press Enter, and copy each line of your working underneath, exactly as you wrote it.</p>
       </div>
       <div class="empty-lines">
-        <p>The value of <i class="v">x</i> appears beside every line. While it stays the same, the line down the margin stays straight.</p>
+        <p>The value that makes each line true appears beside it. While it stays the same, the line down the margin stays straight.</p>
         <p>Where it changes, the line jumps. That is the step worth looking at.</p>
       </div>`;
     say("");
@@ -414,11 +501,16 @@ function renderAnalysis(a: Analysis, u: string, wrongRow: number) {
       say(`Line 1 is true when ${answer}.`);
       return;
     }
-    const verdict = a.finished ? "Every line keeps the same answer" : "So far every line keeps the same answer";
+    const repaired = shownMisstep !== null && shownMisstep <= filledCount;
+    const verdict = repaired
+      ? `You fixed line ${shownMisstep}`
+      : a.finished
+        ? "Every line keeps the same answer"
+        : "So far every line keeps the same answer";
     body.innerHTML = `
       <div class="a-lead">
-        <h3>${verdict}</h3>
-        <p class="a-sub">All ${filledCount} lines are true when ${eqAnswer(answer, u)}. ${a.finished ? "Your working holds." : "Keep going; the check runs as you type."}</p>
+        <h3 tabindex="-1">${verdict}</h3>
+        <p class="a-sub">${repaired ? "The thread is straight again: " : ""}all ${filledCount} lines are true when ${eqAnswer(answer, u)}. ${a.finished ? "Your working holds." : "Keep going; each line is checked when you finish it."}</p>
       </div>`;
     say(`${verdict}. ${answer}.`);
     return;
@@ -426,6 +518,28 @@ function renderAnalysis(a: Analysis, u: string, wrongRow: number) {
 
   const d = a.diagnosis!;
   const lineNo = wrongRow + 1;
+  const toVal = (() => {
+    const q = lineSolutions([a.lines[a.firstWrong]!], u)[0];
+    return q ? valueText(q, u) : null;
+  })();
+  // a repaired line leaves the lines below it carrying the old answer: that is not a new mistake
+  if (shownMisstep !== null && lineNo > shownMisstep && toVal !== null && toVal === shownTo) {
+    body.innerHTML = `
+      <div class="a-lead">
+        <h3 tabindex="-1">Line ${shownMisstep} is fixed</h3>
+        <p class="a-sub">The lines below it still carry the old answer, <span class="score">${esc(toVal).replace(/-/g, "\u2212")}</span>. Work them again from line ${shownMisstep}.</p>
+      </div>
+      <div class="a-actions"><button class="btn btn-primary" type="button" data-act="redo">Continue from line ${lineNo}</button></div>`;
+    body.querySelector('[data-act="redo"]')?.addEventListener("click", () => {
+      const input = rows[lineNo - 1]!.input;
+      input.focus();
+      input.select();
+    });
+    say(`Line ${shownMisstep} is fixed. The lines below still carry the old answer.`);
+    return;
+  }
+  shownMisstep = lineNo;
+  shownTo = toVal;
   const prevLine = a.lines[a.firstWrong - 1]!;
   const theirLine = a.lines[a.firstWrong]!;
   const fromTo = changeText(a, u);
@@ -434,7 +548,7 @@ function renderAnalysis(a: Analysis, u: string, wrongRow: number) {
     body.innerHTML = `
       ${headHtml(lineNo, fromTo)}
       <div class="a-block">
-        <p class="label">No known belief fits</p>
+        <h4 class="label">No known belief fits</h4>
         <p>None of the 28 beliefs Misstep knows turns line ${lineNo - 1} into line ${lineNo}, so it will not guess.</p>
         ${revealHtml(a, u)}
       </div>`;
@@ -447,7 +561,7 @@ function renderAnalysis(a: Analysis, u: string, wrongRow: number) {
     body.innerHTML = `
       ${headHtml(lineNo, fromTo)}
       <div class="a-block">
-        <p class="label">Looks like a slip, not a belief</p>
+        <h4 class="label">Looks like a slip, not a belief</h4>
         <p class="belief">One number is off, and nothing else changed. You probably meant</p>
         <div class="proof"><div class="proof-row" data-match><span class="who">Line ${lineNo}</span><span class="eq">${eqHtml(showEq(d.slip.intended), u)}</span></div></div>
         <p class="meta">Booth and colleagues (2014) count arithmetic slips separately from beliefs about algebra.</p>
@@ -460,7 +574,7 @@ function renderAnalysis(a: Analysis, u: string, wrongRow: number) {
   const key = `${a.firstWrong}|${prevLine}|${theirLine}`;
   if (!probe || probe.key !== key) {
     const state = startProbing(d, hash(key));
-    probe = { key, state, question: needsProbe(state) ? nextProbe(state) : null };
+    probe = { key, state, question: needsProbe(state) ? nextProbe(state) : null, step: 1 };
   }
   if (probe.question) renderProbe(a, d, u, lineNo, fromTo);
   else renderResult(a, d, u, lineNo, fromTo);
@@ -482,7 +596,7 @@ function headHtml(lineNo: number, fromTo: string): string {
   return `
     <div class="a-lead">
       <h3 tabindex="-1">Line ${lineNo} changed the answer</h3>
-      <p class="a-sub score">${fromTo}</p>
+      <p class="fromto score">${fromTo}</p>
     </div>`;
 }
 
@@ -503,13 +617,12 @@ function renderProbe(a: Analysis, d: Diagnosis, u: string, lineNo: number, fromT
   body.innerHTML = `
     ${headHtml(lineNo, fromTo)}
     <div class="a-block probe">
-      <p class="label">${fits.length === 1 ? "One belief fits, but not for certain" : `${fits.length} beliefs fit line ${lineNo}`}</p>
-      <p>${asked ? "Thanks. One more to be sure." : "Before saying which, one question tells them apart. Solve it on paper or in your head."}</p>
+      <p>${asked ? "Thanks. One more to be sure." : `${fits.length === 1 ? "One belief fits line " + lineNo + ", but not for certain." : fits.length + " beliefs fit line " + lineNo + "."} Before saying which, one question tells them apart. Solve it on paper or in your head.`}</p>
       <p class="probe-q">${eqHtml(q.problem, u)}</p>
       <form id="probe-form" novalidate>
         <label for="probe-answer"><i class="v">${esc(u)}</i> =</label>
         <input id="probe-answer" inputmode="decimal" autocomplete="off" aria-describedby="probe-err" />
-        <button class="btn btn-pen" type="submit">Check my answer</button>
+        <button class="btn btn-primary" type="submit">Check my answer</button>
         <p class="err" id="probe-err" role="alert"></p>
       </form>
       <details class="reveal">
@@ -530,7 +643,7 @@ function renderProbe(a: Analysis, d: Diagnosis, u: string, lineNo: number, fromT
       return;
     }
     const state = answerProbe(st, q.problem, v.toString());
-    probe = { key: probe!.key, state, question: needsProbe(state) ? nextProbe(state) : null };
+    probe = { key: probe!.key, state, question: needsProbe(state) ? nextProbe(state) : null, step: 1 };
     renderAnalysis(current!, u, lineNo - 1);
     const h = body.querySelector("h3") as HTMLElement | null;
     h?.focus({ preventScroll: true });
@@ -548,7 +661,7 @@ function renderResult(a: Analysis, d: Diagnosis, u: string, lineNo: number, from
     body.innerHTML = `
       ${headHtml(lineNo, fromTo)}
       <div class="a-block">
-        <p class="label">Your answers point to a slip</p>
+        <h4 class="label">Your answers point to a slip</h4>
         <p class="belief">You solved the check question the usual way, so line ${lineNo} was most likely a one-off slip rather than a belief.</p>
         ${revealHtml(a, u)}
       </div>`;
@@ -563,50 +676,71 @@ function renderResult(a: Analysis, d: Diagnosis, u: string, lineNo: number, from
     ? `Your line also does ${match.extraSteps === 1 ? "one ordinary step" : `${match.extraSteps} ordinary steps`} on top of it.`
     : "Exactly your line.";
   const eedi = rule.eedi?.length ? ` · Eedi misconception ${rule.eedi.join(", ")}` : "";
-  body.innerHTML = `
-    ${headHtml(lineNo, fromTo)}
+  const step = probe!.step;
+  const stepOne = `
     <div class="a-block">
-      <p class="label">What the step seems to assume</p>
-      <p class="belief">${esc(rule.belief ?? rule.name)}</p>
+      <p class="belief">Line ${lineNo} seems to assume that ${esc(lowerFirst(rule.belief ?? rule.name))}</p>
       <p class="meta">${esc(rule.name)}${eedi}${probes.length ? ` · confirmed by your answer to ${probes.length === 1 ? "the check question" : `${probes.length} check questions`}` : ""}</p>
     </div>
     <div class="a-block">
-      <p class="label">The proof</p>
+      <h4 class="label">The proof</h4>
       <div class="proof">
         <div class="proof-row"><span class="who">Line ${lineNo - 1}</span><span class="eq">${eqHtml(showEq(parseEq(a.lines[a.firstWrong - 1]!, u)), u)}</span></div>
         <div class="proof-row" data-match><span class="who">That belief gives</span><span class="eq">${eqHtml(showEq(match.produced), u)}</span></div>
         <div class="proof-row"><span class="who">Your line ${lineNo}</span><span class="eq">${eqHtml(showEq(parseEq(a.lines[a.firstWrong]!, u)), u)}</span></div>
       </div>
       <p class="proof-note">${extra}</p>
-      ${revealHtml(a, u)}
     </div>
-    <div class="a-block">
-      <p class="label">The idea to keep</p>
+    <div class="a-block a-next">
+      <p>Try fixing line ${lineNo} yourself. When it keeps the answer, the thread straightens.</p>
+      <div class="a-actions">
+        <button class="btn btn-primary" type="button" data-act="fix">Fix line ${lineNo}</button>
+        ${step < 2 ? `<button class="btn btn-ghost" type="button" data-act="idea">Show the idea first</button>` : ""}
+      </div>
+    </div>`;
+  const stepTwo = `
+    <div class="a-block" data-step="2">
+      <h4 class="label" tabindex="-1">The idea to keep</h4>
       <p class="belief">${esc(concept.idea)}</p>
       <div class="contrast">
         <div class="yes">${ICON_YES}<span>${eqHtml(concept.contrast[0], "x")}</span></div>
         <div class="no">${ICON_NO}<span>${eqHtml(concept.contrast[1], "x")}</span></div>
       </div>
-    </div>
-    ${
-      r.practice.length
-        ? `<div class="a-block">
-      <p class="label">Try two more</p>
+      ${revealHtml(a, u)}
+      ${step < 3 && r.practice.length ? `<div class="a-actions"><button class="btn btn-ghost" type="button" data-act="practice">Try two more like this</button></div>` : ""}
+    </div>`;
+  const stepThree = r.practice.length
+    ? `<div class="a-block" data-step="3">
+      <h4 class="label" tabindex="-1">Two more like this</h4>
       <ul class="practice">${r.practice
         .map((p) => `<li><span>${eqHtml(p.problem, "x")}</span><button class="btn" type="button" data-problem="${esc(p.problem)}">Work it here</button></li>`)
         .join("")}</ul>
     </div>`
-        : ""
-    }`;
+    : "";
+  body.innerHTML = `${headHtml(lineNo, fromTo)}${stepOne}${step >= 2 ? stepTwo : ""}${step >= 3 ? stepThree : ""}`;
+
+  const go = (n: number) => {
+    probe!.step = n;
+    renderResult(a, d, u, lineNo, fromTo);
+    const label = body.querySelector(`[data-step="${n}"] .label`) as HTMLElement | null;
+    label?.focus({ preventScroll: true });
+    label?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  body.querySelector('[data-act="idea"]')?.addEventListener("click", () => go(2));
+  body.querySelector('[data-act="practice"]')?.addEventListener("click", () => go(3));
   body.querySelectorAll<HTMLButtonElement>("[data-problem]").forEach((b) =>
     b.addEventListener("click", () => {
       exampleSelect.value = "";
-      sourceNote.textContent = "Practice problem. Misstep checks each line as you go.";
-      setLines([b.dataset.problem!.replace(/\u2212/g, "-"), ""]);
+      replaceWorking([b.dataset.problem!.replace(/\u2212/g, "-"), ""], "Practice problem. Misstep checks each line when you finish it.");
       rows[1]!.input.focus();
       document.querySelector("#working-title")?.scrollIntoView({ block: "start" });
     }),
   );
+  body.querySelector('[data-act="fix"]')?.addEventListener("click", () => {
+    const input = rows[lineNo - 1]!.input;
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  });
   say(`Line ${lineNo} changed the answer. It seems to assume: ${rule.belief ?? rule.name}`);
 }
 
@@ -615,22 +749,48 @@ function renderResult(a: Analysis, d: Diagnosis, u: string, lineNo: number, from
 function renderEvidence() {
   const s = evalResults.summary;
   const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
-  const tiles: { value: string; label: string; bar?: [number, number?] }[] = [
-    { value: pct(s.uniqueFromSteps), label: `of lines point to one belief when the steps are read, against ${pct(s.uniqueFromAnswer)} from the final answer alone`, bar: [s.uniqueFromSteps, s.uniqueFromAnswer] },
-    { value: pct(s.probes["slip 0.1"].accuracyAll), label: "name the right belief after at most three check questions, when one answer in ten is careless", bar: [s.probes["slip 0.1"].accuracyAll] },
-    { value: pct(s.slips.recognisedAsSlip), label: `of arithmetic slips are told apart from beliefs; ${pct(s.slips.wronglyBlamedOnRule)} are wrongly put down to a belief`, bar: [s.slips.recognisedAsSlip] },
-    { value: String(MAL.length), label: "beliefs, each a runnable rule tied to published error research" },
+  const groups: { title: string; bars: { label: string; value: number; quiet?: boolean }[]; note: string }[] = [
+    {
+      title: "One belief named, from the same wrong line",
+      bars: [
+        { label: "Reading the steps", value: s.uniqueFromSteps },
+        { label: "Final answer only", value: s.uniqueFromAnswer, quiet: true },
+      ],
+      note: "Share of simulated lines that point to exactly one of the 28 beliefs.",
+    },
+    {
+      title: "Right belief after at most three check questions",
+      bars: [
+        { label: "No careless answers", value: s.probes["slip 0"].accuracyAll },
+        { label: "1 answer in 10 careless", value: s.probes["slip 0.1"].accuracyAll },
+        { label: "1 answer in 5 careless", value: s.probes["slip 0.2"].accuracyAll },
+      ],
+      note: "When the line fits several beliefs, the check questions decide.",
+    },
+    {
+      title: "Arithmetic slips",
+      bars: [
+        { label: "Told apart from beliefs", value: s.slips.recognisedAsSlip },
+        { label: "Wrongly put down to a belief", value: s.slips.wronglyBlamedOnRule, quiet: true },
+      ],
+      note: "One number off by one or two, or one digit changed.",
+    },
   ];
-  const ev = document.querySelector("#evidence") as HTMLDListElement;
-  ev.innerHTML = tiles
+  const ev = document.querySelector("#evidence") as HTMLDivElement;
+  ev.innerHTML = groups
     .map(
-      (t) => `<div><dt>${esc(t.label)}</dt><dd>${esc(t.value)}</dd>${
-        t.bar
-          ? `<span class="bar" aria-hidden="true"><i style="width:${(t.bar[0] * 100).toFixed(1)}%"></i></span>${
-              t.bar[1] !== undefined ? `<span class="bar" aria-hidden="true"><i class="vs" style="width:${(t.bar[1] * 100).toFixed(1)}%"></i></span>` : ""
-            }`
-          : ""
-      }</div>`,
+      (g) => `<figure class="ev-group">
+        <figcaption><h4>${esc(g.title)}</h4><p>${esc(g.note)}</p></figcaption>
+        <ul class="bars">${g.bars
+          .map(
+            (b) => `<li class="${b.quiet ? "quiet" : ""}">
+              <span class="bar-label">${esc(b.label)}</span>
+              <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:${(b.value * 100).toFixed(1)}%"></span></span>
+              <span class="bar-value">${pct(b.value)}</span>
+            </li>`,
+          )
+          .join("")}</ul>
+      </figure>`,
     )
     .join("");
 }
@@ -638,7 +798,20 @@ function renderEvidence() {
 // ---------- start ----------
 
 renderEvidence();
-const first = EXAMPLES[0]!;
-exampleSelect.value = first.id;
-sourceNote.textContent = first.source;
-setLines(first.lines);
+let restored: { lines: string[]; example: string } | null = null;
+try {
+  restored = JSON.parse(localStorage.getItem(STORE) ?? "null");
+} catch {
+  restored = null;
+}
+if (restored && Array.isArray(restored.lines) && restored.lines.some((l) => typeof l === "string" && l.trim())) {
+  const ex = EXAMPLES.find((e) => e.id === restored!.example);
+  exampleSelect.value = ex ? ex.id : "";
+  sourceNote.textContent = ex ? ex.source : "Your working from last time, kept on this device only.";
+  setLines(restored.lines.map(String));
+} else {
+  const first = EXAMPLES[0]!;
+  exampleSelect.value = first.id;
+  sourceNote.textContent = first.source;
+  setLines(first.lines);
+}

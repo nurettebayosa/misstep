@@ -36,7 +36,7 @@ function tokenize(src: string, unknown = "x"): Tok[] {
     if (/[0-9.]/.test(c)) {
       const m = /^\d*\.?\d+|^\d+\.?/.exec(s.slice(i))!;
       const v = Q.parse(m[0].endsWith(".") ? m[0].slice(0, -1) : m[0]);
-      if (!v) throw new ParseError(`"${m[0]}" is not a number`, i);
+      if (!v) throw new ParseError(`\u201c${m[0]}\u201d is not a number`, i);
       out.push({ t: "num", v, pos: i });
       i += m[0].length;
       continue;
@@ -51,8 +51,8 @@ function tokenize(src: string, unknown = "x"): Tok[] {
       i++;
       continue;
     }
-    if (/[a-zA-Z]/.test(c)) throw new ParseError(`Use one letter for the unknown (found "${c}")`, i);
-    throw new ParseError(`Unexpected "${c}"`, i);
+    if (/[a-zA-Z]/.test(c)) throw new ParseError(`Use one letter for the unknown (found \u201c${c}\u201d)`, i);
+    throw new ParseError(`\u201c${c}\u201d is not used in equations here; use numbers, one letter, + \u2212 \u00d7 \u00f7 and brackets`, i);
   }
   return out;
 }
@@ -82,14 +82,14 @@ class Parser {
     const r = this.expr();
     if (this.peek()) {
       const t = this.peek()!;
-      throw new ParseError(t.t === "op" && t.v === "=" ? "Only one = sign per line" : "Unexpected symbol", t.pos);
+      throw new ParseError(t.t === "op" && t.v === "=" ? "Only one = sign per line" : "Something after the equation is left over; check for a missing sign between terms", t.pos);
     }
     return { l, r };
   }
 
   expression(): Node {
     const e = this.expr();
-    if (this.peek()) throw new ParseError("Unexpected symbol", this.pos());
+    if (this.peek()) throw new ParseError("Something is left over; check for a missing sign between terms", this.pos());
     return e;
   }
 
@@ -155,7 +155,7 @@ class Parser {
       this.i++;
       return e;
     }
-    throw new ParseError(t.v === "=" ? "Something is missing before =" : `Unexpected "${t.v}"`, t.pos);
+    throw new ParseError(t.v === "=" ? "Something is missing before =" : `\u201c${t.v}\u201d needs a number or the letter next to it`, t.pos);
   }
 }
 
