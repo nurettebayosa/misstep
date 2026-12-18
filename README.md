@@ -4,6 +4,8 @@
 
 Everything runs in the browser: no account, no server, no AI model. Nothing a student types leaves the page.
 
+**Try it:** https://misstep-nine.vercel.app · **Devpost:** https://devpost.com/software/misstep-r8t50p (ConstructEd 2026)
+
 ## Why
 
 A wrong answer says nothing about *why*. Two students who both write `x = 13/3` for `3(x + 2) = 15` may hold different beliefs: one multiplied only the first term in the brackets, the other took the 2 away from 15 before dealing with the 3. "Wrong, try again" helps neither, and re-teaching the whole topic wastes time for both. Negative-sign and balance errors are the most persistent errors in Algebra I (Booth et al., 2014), and they hide behind final answers.
