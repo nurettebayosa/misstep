@@ -237,8 +237,20 @@ function run() {
     }
   });
 
+  fitMargin();
   drawThread(sols, wrongRow);
   renderAnalysis(a, unknown, wrongRow);
+}
+
+/** Widen the margin column for long values (e.g. x = -98765/4321), never past 45% of the sheet. */
+function fitMargin() {
+  sheet.style.removeProperty("--margin-col");
+  const base = parseFloat(getComputedStyle(sheet).getPropertyValue("--margin-col")) || 140;
+  const widest = Math.max(0, ...rows.map((r) => (r.value.querySelector(".value-chip") as HTMLElement | null)?.offsetWidth ?? 0));
+  const pad = parseFloat(getComputedStyle(rows[0]!.value).paddingRight) || 16;
+  const need = Math.ceil(widest + pad + 40);
+  const cap = Math.floor(sheet.clientWidth * 0.45);
+  if (need > base) sheet.style.setProperty("--margin-col", `${Math.min(need, cap)}px`);
 }
 
 // ---------- the thread ----------
@@ -254,9 +266,15 @@ let lastThreadKey = "";
 function drawThread(sols: (Sol | null)[], wrongRow: number) {
   const box = sheet.getBoundingClientRect();
   threadSvg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
-  const marginCol = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--margin-col")) || 112;
-  const x0 = box.width - marginCol + 10;
+  const marginCol = parseFloat(getComputedStyle(sheet).getPropertyValue("--margin-col")) || 140;
   const shift = 12;
+  // the thread runs just left of the widest value, so a long fraction never sits on it
+  const chipLefts = rows
+    .map((r) => r.value.querySelector(".value-chip")?.getBoundingClientRect().left)
+    .filter((v): v is number => v !== undefined)
+    .map((v) => v - box.left);
+  const colLeft = box.width - marginCol;
+  const x0 = Math.max(colLeft + 4, Math.min(colLeft + 10, ...chipLefts.map((l) => l - shift - 10)));
   const pts = rows.map((r, i) => {
     const b = r.li.getBoundingClientRect();
     return { y: b.top - box.top + Math.min(b.height, 52) / 2, sol: sols[i] };

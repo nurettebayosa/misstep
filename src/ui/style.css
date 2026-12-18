@@ -71,7 +71,7 @@
   --s8: 64px;
   --radius: 6px;
   --row: 52px;
-  --margin-col: 112px;
+  --margin-col: 140px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -378,6 +378,7 @@ h1 {
   justify-content: flex-end;
   gap: 2px;
   padding-right: var(--s4);
+  padding-left: 28px; /* the thread's lane */
   font-family: var(--font-num);
   font-size: 19px;
   font-variant-numeric: tabular-nums;
@@ -395,6 +396,9 @@ h1 {
 }
 .value-chip {
   display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 0 var(--s1);
   background: var(--surface);
   border-radius: 3px;
@@ -924,7 +928,7 @@ h1 {
 /* phones: tighter margin column, rail wraps */
 @media (max-width: 560px) {
   :root {
-    --margin-col: 92px;
+    --margin-col: 116px;
   }
   .line {
     grid-template-columns: 28px minmax(0, 1fr) var(--margin-col);
