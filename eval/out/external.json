@@ -675,9 +675,9 @@
     "firstWrong": 1,
     "wrongLine": "-8 - 3 = x  →  x = 11",
     "diagnosis": [
-      "M-reverse-subtract (exact, +0)"
+      "M-negatives-sum (exact, +0)"
     ],
-    "slip": "-11 = x"
+    "slip": null
   },
   {
     "id": "MaE33",
@@ -694,10 +694,9 @@
     "firstWrong": 1,
     "wrongLine": "13x + 196 = 391  →  13x = 196 - 391",
     "diagnosis": [
-      "M-move-sign (exact, +1)",
-      "M-reverse-subtract (exact, +1)"
+      "M-move-reverse (exact, +0)"
     ],
-    "slip": "13x = 195"
+    "slip": null
   },
   {
     "id": "MaE33",
@@ -748,9 +747,9 @@
     "firstWrong": 1,
     "wrongLine": "19x + 67 - 11x - 48 = 131  →  11x - 19x + 67 - 48 = 131",
     "diagnosis": [
-      "M-move-sign (exact, +2)"
+      "M-reverse-subtract (exact, +0)"
     ],
-    "slip": "8x + 19 = 131"
+    "slip": null
   },
   {
     "id": "MaE34",
@@ -953,8 +952,10 @@
     ],
     "firstWrong": 1,
     "wrongLine": "2x + x = 24  →  x = 2",
-    "diagnosis": [],
-    "slip": "x = 8"
+    "diagnosis": [
+      "M-digit-coef (answer, +0)"
+    ],
+    "slip": null
   },
   {
     "id": "MaE55",
@@ -970,8 +971,7 @@
     "firstWrong": 1,
     "wrongLine": "3x + 2x = 50  →  x = 0",
     "diagnosis": [
-      "M-drop-term (answer, +1)",
-      "M-combine-unlike (answer, +1)"
+      "M-digit-coef (exact, +2)"
     ],
     "slip": null
   },
@@ -989,8 +989,7 @@
     "firstWrong": 1,
     "wrongLine": "5x + 6x = 110  →  x = 0",
     "diagnosis": [
-      "M-drop-term (answer, +1)",
-      "M-combine-unlike (answer, +1)"
+      "M-digit-coef (answer, +0)"
     ],
     "slip": null
   }

@@ -126,7 +126,7 @@ function probeRun(c: Case, eps: number, seed: number) {
   const truth = MAL.find((m) => m.id === c.rule)!;
   const rr = rng(seed);
   let asked = 0;
-  while (asked < 3 && top(post)[1] < 0.8 && hyps.length > 1) {
+  while (asked < 3 && top(post)[1] < 0.85 && hyps.length > 1) {
     const p = chooseProbe(post, hyps, seed + asked, 120);
     if (!p || p.gain < 0.05) break;
     asked++;

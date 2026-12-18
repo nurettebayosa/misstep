@@ -83,6 +83,20 @@ export const FAMILIES: Record<string, Gen> = {
     const q = nz(r, -9, 9);
     return { l: div(X, N(a)), r: N(q) };
   },
+  "a(x + b) + d = c": (r) => {
+    const a = int(r, 2, 9);
+    const b = nz(r, -9, 9);
+    const d = nz(r, -9, 9);
+    const x = nz(r, -9, 9);
+    return { l: add([mul(N(a), add([X, N(b)])), N(d)]), r: N(a * (x + b) + d) };
+  },
+  "a(x + b) = cx + d": (r) => {
+    const a = int(r, 3, 9);
+    const c = int(r, 1, a - 1);
+    const b = nz(r, -9, 9);
+    const x = nz(r, -9, 9);
+    return { l: mul(N(a), add([X, N(b)])), r: add([ax(c), N(a * (x + b) - c * x)]) };
+  },
   "ax + b = cx + d": (r) => {
     const a = int(r, 3, 9);
     const c = int(r, 1, a - 1);

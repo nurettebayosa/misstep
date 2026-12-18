@@ -1,4 +1,5 @@
 import type { Eq } from "./ast";
+import { Q } from "./q";
 import { lin, sameSides, sameSol, solve, type Sol } from "./linear";
 import { MAL, correctSteps, tidy, type Rule } from "./rules";
 
@@ -16,7 +17,7 @@ export interface Match {
 }
 
 export const weightOf = (strength: "exact" | "answer", extraSteps: number) =>
-  (strength === "exact" ? 1 : 0.05) * 0.25 ** extraSteps;
+  (strength === "exact" ? 1 : 0.05) * 0.5 ** extraSteps;
 
 /** The simplest explanations: exact matches with the fewest extra steps. */
 export function leading(d: Diagnosis): Match[] {
@@ -119,11 +120,27 @@ export function findSlip(prev: Eq, next: Eq): Slip | null {
           which = i;
         }
       });
-      // A slip changes one number; it does not make a term appear or vanish.
-      if (diff === 1 && !c[which]!.isZero() && !nums[which]!.isZero()) return { intended: { l: tidy(eq.l), r: tidy(eq.r) } };
+      // A slip changes one number a little; it does not make a term appear or vanish, or flip a sign.
+      if (diff === 1 && !c[which]!.isZero() && !nums[which]!.isZero() && plausibleSlip(c[which]!, nums[which]!)) {
+        return { intended: { l: tidy(eq.l), r: tidy(eq.r) } };
+      }
     }
   }
   return null;
+}
+
+/** Arithmetic slips look like 15 - 7 = 9 or 24 written as 28: off by one or two, or one digit changed. */
+export function plausibleSlip(want: Q, got: Q): boolean {
+  if (!want.isInt() || !got.isInt()) return false;
+  if (want.isNeg() !== got.isNeg()) return false; // a sign change is a negative-sign error, not a slip
+  const d = want.sub(got).abs();
+  if (d.cmp(Q.of(2)) <= 0) return true;
+  const a = want.abs().toString();
+  const b = got.abs().toString();
+  if (a.length !== b.length || a.length < 2) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diff++;
+  return diff === 1;
 }
 
 export type LineVerdict =

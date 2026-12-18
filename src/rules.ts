@@ -14,6 +14,8 @@ export interface Rule {
   category?: Category;
   concept?: string;
   example?: [string, string];
+  /** Matching misconception IDs in the Eedi Misconceptions Graph v1.0 (CC BY 4.0). */
+  eedi?: number[];
   apply(e: Eq): Eq[];
 }
 
@@ -177,6 +179,7 @@ export const MAL: Rule[] = [
   {
     id: "M-move-sign",
     kind: "mal",
+    eedi: [16408],
     name: "Moved a term across = without changing its sign",
     belief: "A term keeps its sign when it moves to the other side.",
     category: "negative-sign",
@@ -187,6 +190,7 @@ export const MAL: Rule[] = [
   {
     id: "M-drop-term",
     kind: "mal",
+    eedi: [27714],
     name: "Removed a number from one side only",
     belief: "A number can be taken away from one side without doing the same to the other.",
     category: "equality",
@@ -202,6 +206,7 @@ export const MAL: Rule[] = [
   {
     id: "M-sub-coef",
     kind: "mal",
+    eedi: [16865],
     name: "Subtracted the number in front of x instead of dividing",
     belief: "3x means 3 + x, so taking 3 away leaves x.",
     category: "operation",
@@ -218,6 +223,7 @@ export const MAL: Rule[] = [
   {
     id: "M-flip-divide",
     kind: "mal",
+    eedi: [15004],
     name: "Divided the wrong way round",
     belief: "In 3x = 12 you divide 3 by 12.",
     category: "fraction",
@@ -234,6 +240,7 @@ export const MAL: Rule[] = [
   {
     id: "M-mul-coef",
     kind: "mal",
+    eedi: [27179, 28392],
     name: "Multiplied by the number in front of x instead of dividing",
     belief: "To undo 3x you multiply by 3.",
     category: "operation",
@@ -250,6 +257,7 @@ export const MAL: Rule[] = [
   {
     id: "M-drop-neg",
     kind: "mal",
+    eedi: [27160],
     name: "Lost the minus sign of the number in front of x",
     belief: "-2x = 8 and 2x = 8 have the same answer.",
     category: "negative-sign",
@@ -266,6 +274,7 @@ export const MAL: Rule[] = [
   {
     id: "M-distribute-first",
     kind: "mal",
+    eedi: [21561],
     name: "Multiplied only the first term in the brackets",
     belief: "The number outside the brackets only meets the first term.",
     category: "property",
@@ -282,6 +291,7 @@ export const MAL: Rule[] = [
   {
     id: "M-minus-first",
     kind: "mal",
+    eedi: [],
     name: "Changed the sign of only the first term after a minus",
     belief: "A minus in front of brackets only changes the first term.",
     category: "negative-sign",
@@ -304,6 +314,7 @@ export const MAL: Rule[] = [
   {
     id: "M-combine-unlike",
     kind: "mal",
+    eedi: [21609],
     name: "Joined an x-term and a plain number into one term",
     belief: "2x + 3 is the same as 5x.",
     category: "variable",
@@ -328,6 +339,7 @@ export const MAL: Rule[] = [
   {
     id: "M-divide-some",
     kind: "mal",
+    eedi: [27174],
     name: "Divided only some of the terms",
     belief: "When you divide, only the x-term and the other side need dividing.",
     category: "equality",
@@ -348,6 +360,7 @@ export const MAL: Rule[] = [
   {
     id: "M-clear-some",
     kind: "mal",
+    eedi: [27714],
     name: "Multiplied only some of the terms to clear a fraction",
     belief: "To remove /3, multiply the fraction and the other side, and leave the rest.",
     category: "equality",
@@ -367,6 +380,7 @@ export const MAL: Rule[] = [
   {
     id: "M-fraction-divide",
     kind: "mal",
+    eedi: [27447],
     name: "Divided to undo a division",
     belief: "x/3 = 6 means x is 6 shared into 3.",
     category: "fraction",
@@ -383,6 +397,7 @@ export const MAL: Rule[] = [
   {
     id: "M-fraction-subtract",
     kind: "mal",
+    eedi: [21039],
     name: "Subtracted to get rid of the denominator",
     belief: "To remove /4 you take 4 away from both sides.",
     category: "fraction",
@@ -399,23 +414,290 @@ export const MAL: Rule[] = [
   {
     id: "M-reverse-subtract",
     kind: "mal",
+    eedi: [13722, 28127],
     name: "Swapped the order of a subtraction",
-    belief: "3x - 7 is the same as 7 - 3x.",
+    belief: "3x - 7 is the same as 7 - 3x, and 19x - 11x is the same as 11x - 19x.",
     category: "property",
     concept: "subtraction-order",
     example: ["3x - 7 = 8", "7 - 3x = 8"],
     apply: (e) =>
       onSides(e, (n) => {
-        if (n.k !== "add" || n.terms.length !== 2) return [];
-        const [p, q] = n.terms as [Node, Node];
-        const qNeg = (q.k === "num" && q.v.isNeg()) || (mono(q)?.isNeg() ?? false);
-        if (!qNeg) return [];
-        return [add([negate(q), negate(p)])];
+        if (n.k !== "add") return [];
+        const out: Node[] = [];
+        const isNeg = (t: Node) => (t.k === "num" && t.v.isNeg()) || (mono(t)?.isNeg() ?? false);
+        // a two-term side: p - q becomes q - p
+        if (n.terms.length === 2) {
+          const [p, q] = n.terms as [Node, Node];
+          if (isNeg(q) && !isNeg(p)) out.push(add([negate(q), negate(p)]));
+        }
+        // like terms inside a longer sum: 19x - 11x becomes 11x - 19x
+        if (n.terms.length > 2) {
+          n.terms.forEach((p, i) => {
+            n.terms.forEach((q, j) => {
+              if (j <= i || isNeg(p) || !isNeg(q)) return;
+              const like = (p.k === "num" && q.k === "num") || (mono(p) !== null && mono(q) !== null);
+              if (!like) return;
+              const ts = [...n.terms];
+              ts[i] = negate(q);
+              ts[j] = negate(p);
+              out.push(add(ts));
+            });
+          });
+        }
+        return out;
       }),
+  },
+  {
+    id: "M-negatives-sum",
+    kind: "mal",
+    eedi: [],
+    name: "Two negatives combined into a positive",
+    belief: "Putting two negative numbers together gives a positive number.",
+    category: "negative-sign",
+    concept: "negatives",
+    example: ["x = -8 - 3", "x = 11"],
+    apply: (e) =>
+      onSides(e, (n) => {
+        if (n.k !== "add") return [];
+        const out: Node[] = [];
+        n.terms.forEach((p, i) => {
+          n.terms.forEach((q, j) => {
+            if (j <= i || p.k !== "num" || q.k !== "num" || !p.v.isNeg() || !q.v.isNeg()) return;
+            const rest = n.terms.filter((_, k) => k !== i && k !== j);
+            out.push(add([...rest.slice(0, i), num(p.v.add(q.v).neg()), ...rest.slice(i)]));
+          });
+        });
+        return out;
+      }),
+  },
+  {
+    id: "M-digit-coef",
+    kind: "mal",
+    eedi: [22130],
+    name: "Read 3x as a two-digit number",
+    belief: "3x means thirty-something, so x is the last digit.",
+    category: "variable",
+    concept: "coefficient",
+    example: ["3x + 2x = 50", "30 + x + 20 + x = 50"],
+    apply: (e) => {
+      const swap = (n: Node): Node | null => {
+        const a = mono(n);
+        if (!a || !a.isInt() || a.cmp(Q.of(2)) < 0 || a.cmp(Q.of(9)) > 0) return null;
+        return add([num(a.mul(Q.of(10))), X]);
+      };
+      const side = (n: Node): Node | null => {
+        let changed = false;
+        const ts = terms(n).map((t) => {
+          const r = swap(t);
+          if (r) changed = true;
+          return r ?? t;
+        });
+        return changed ? add(ts) : null;
+      };
+      const l = side(e.l);
+      const r = side(e.r);
+      return l || r ? [{ l: l ?? e.l, r: r ?? e.r }] : [];
+    },
+  },
+  {
+    id: "M-distribute-second",
+    kind: "mal",
+    eedi: [23007, 27142],
+    name: "Multiplied only the second term in the brackets",
+    belief: "The number outside the brackets only meets the last term.",
+    category: "property",
+    concept: "distributive",
+    example: ["3(x + 2) = 15", "x + 6 = 15"],
+    apply: (e) =>
+      onSides(e, (n) => {
+        if (!isDistributable(n)) return [];
+        const k = (n.fs[0] as { k: "num"; v: Q }).v;
+        const ts = terms(n.fs[1]!);
+        return ts.length === 2 ? [add([ts[0]!, scale(k, ts[1]!)])] : [];
+      }),
+  },
+  {
+    id: "M-bracket-add",
+    kind: "mal",
+    eedi: [21731],
+    name: "Added the number outside the brackets instead of multiplying",
+    belief: "3(x + 2) means 3 + x + 2.",
+    category: "property",
+    concept: "distributive",
+    example: ["3(x + 2) = 15", "3 + x + 2 = 15"],
+    apply: (e) =>
+      onSides(e, (n) => (isDistributable(n) ? [add([n.fs[0]!, ...terms(n.fs[1]!)])] : [])),
+  },
+  {
+    id: "M-ignore-factor",
+    kind: "mal",
+    eedi: [28294],
+    name: "Ignored the number outside the brackets",
+    belief: "The number in front of the brackets can be left out.",
+    category: "property",
+    concept: "distributive",
+    example: ["3(x + 2) = 15", "x + 2 = 15"],
+    apply: (e) => onSides(e, (n) => (isDistributable(n) ? [n.fs[1]!] : [])),
+  },
+  {
+    id: "M-subtract-inside",
+    kind: "mal",
+    eedi: [16091],
+    name: "Took a number out of the brackets by subtracting",
+    belief: "In 3(x + 2) = 15 you can take 2 from 15 before dealing with the 3.",
+    category: "property",
+    concept: "distributive",
+    example: ["3(x + 2) = 15", "3x = 13"],
+    apply: (e) =>
+      bothWays(e, (side, other) => {
+        if (!isDistributable(side)) return [];
+        const c = constVal(other);
+        const ts = terms(side.fs[1]!);
+        const k = (side.fs[0] as { k: "num"; v: Q }).v;
+        const xs = ts.filter(hasX);
+        const cs = ts.filter((t) => !hasX(t));
+        if (!c || xs.length !== 1 || cs.length !== 1) return [];
+        return [[scale(k, xs[0]!), num(c.sub(lin(cs[0]!).b))]];
+      }),
+  },
+  {
+    id: "M-keep-coef",
+    kind: "mal",
+    eedi: [26832],
+    name: "Stopped before dividing by the number in front of x",
+    belief: "Once x is alone on one side, the number in front of it can be dropped.",
+    category: "operation",
+    concept: "coefficient",
+    example: ["3x = 12", "x = 12"],
+    apply: (e) =>
+      bothWays(e, (side, other) => {
+        const a = mono(side);
+        const c = constVal(other);
+        if (!a || !c || a.isOne() || a.isZero()) return [];
+        return [[X, num(c)]];
+      }),
+  },
+  {
+    id: "M-undo-add-wrong",
+    kind: "mal",
+    eedi: [15433, 15432],
+    name: "Divided or multiplied to undo an addition",
+    belief: "To undo + 3 you divide (or multiply) by 3.",
+    category: "operation",
+    concept: "inverse-ops",
+    example: ["x + 3 = 12", "x = 4"],
+    apply: (e) =>
+      bothWays(e, (side, other) => {
+        const ts = terms(side);
+        const c = constVal(other);
+        if (ts.length !== 2 || !c) return [];
+        const xi = ts.findIndex((t) => mono(t)?.isOne());
+        const k = ts[1 - xi];
+        if (xi < 0 || !k || k.k !== "num" || k.v.isZero()) return [];
+        return [
+          [X, num(c.div(k.v))],
+          [X, num(c.mul(k.v))],
+        ];
+      }),
+  },
+  {
+    id: "M-undo-divide-add",
+    kind: "mal",
+    eedi: [21040],
+    name: "Added to undo a division",
+    belief: "To remove /3 you add 3 to the other side.",
+    category: "fraction",
+    concept: "inverse-ops",
+    example: ["x/3 = 6", "x = 9"],
+    apply: (e) =>
+      bothWays(e, (side, other) => {
+        if (side.k !== "div" || side.b.k !== "num" || !hasX(side.a)) return [];
+        const c = constVal(other);
+        return c ? [[side.a, num(c.add(side.b.v))]] : [];
+      }),
+  },
+  {
+    id: "M-move-reverse",
+    kind: "mal",
+    eedi: [23003],
+    name: "Moved a number across and subtracted the wrong way round",
+    belief: "To solve x + 5 = 12 you work out 5 - 12.",
+    category: "negative-sign",
+    concept: "subtraction-order",
+    example: ["x + 5 = 12", "x = 5 - 12"],
+    apply: (e) =>
+      bothWays(e, (side, other) => {
+        const ts = terms(side);
+        const c = constVal(other);
+        if (ts.length < 2 || !c) return [];
+        return ts.flatMap((t, i) =>
+          t.k === "num" && !hasX(t) ? [[add(ts.filter((_, j) => j !== i)), num(t.v.sub(c))] as [Node, Node]] : [],
+        );
+      }),
+  },
+  {
+    id: "M-cancel-opposite",
+    kind: "mal",
+    eedi: [28289],
+    name: "Cancelled matching terms with opposite signs on the two sides",
+    belief: "+3 on one side and -3 on the other cancel out.",
+    category: "equality",
+    concept: "balance",
+    example: ["2x + 3 = x - 3", "2x = x"],
+    apply: (e) => {
+      const out: Eq[] = [];
+      const L = terms(e.l);
+      const R = terms(e.r);
+      L.forEach((p, i) =>
+        R.forEach((q, j) => {
+          try {
+            const a = lin(p);
+            const b = lin(q);
+            if (a.a.add(b.a).isZero() && a.b.add(b.b).isZero() && !(a.a.isZero() && a.b.isZero())) {
+              out.push({ l: add(L.filter((_, k) => k !== i)), r: add(R.filter((_, k) => k !== j)) });
+            }
+          } catch {
+            /* non-linear term */
+          }
+        }),
+      );
+      return out;
+    },
+  },
+  {
+    id: "M-drop-x-term",
+    kind: "mal",
+    eedi: [26844],
+    name: "Dropped the x-term from one side",
+    belief: "When x is on both sides, one of them can be left out.",
+    category: "equality",
+    concept: "balance",
+    example: ["3x + 2 = x + 10", "3x + 2 = 10"],
+    apply: (e) => {
+      if (!hasX(e.l) || !hasX(e.r)) return [];
+      return bothWays(e, (side, other) => {
+        const ts = terms(side);
+        if (ts.length < 2) return [];
+        return ts.flatMap((t, i) => (hasX(t) ? [[add(ts.filter((_, j) => j !== i)), other] as [Node, Node]] : []));
+      });
+    },
+  },
+  {
+    id: "M-fraction-bar-minus",
+    kind: "mal",
+    eedi: [15151, 28203],
+    name: "Read the fraction bar as a minus sign",
+    belief: "x/3 means x - 3.",
+    category: "fraction",
+    concept: "division-order",
+    example: ["x/3 = 6", "x - 3 = 6"],
+    apply: (e) =>
+      onSides(e, (n) => (n.k === "div" && n.b.k === "num" && hasX(n.a) ? [add([n.a, num(n.b.v.neg())])] : [])),
   },
   {
     id: "M-add-coef",
     kind: "mal",
+    eedi: [15431],
     name: "Added the number in front of x to the other side",
     belief: "The 3 in 3x moves across like a term that was subtracted.",
     category: "operation",
