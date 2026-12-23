@@ -17,7 +17,7 @@ Everything runs in the browser: no account, no server, no AI model. Nothing a st
 | Quality of Solution or Prototype (25%) | The live site, 78 tests (`npm run test`), exact fractions, and everything running in the browser with no server |
 | Depth of Evaluation and Planning (20%) | [Evidence, and what it does not show](#evidence-and-what-it-does-not-show) (simulated and external checks, with their limits) and [What comes next](#what-comes-next) |
 
-**Try it in one minute:** open https://misstep-nine.vercel.app, choose **Example → Two beliefs fit**, answer the one question it asks, and read the belief it names with the line that proves it. Then choose **A slip, not a belief** to see an arithmetic slip kept apart from a belief.
+**Try it in one minute:** open https://misstep-nine.vercel.app, pick **Two beliefs fit** in the example menu at the top (it opens on “Moving a term”), answer the check question right or wrong, and read the belief it names: the result shows your answer, what that belief predicts, what the other belief would have given, and the line that proves it. Then choose **A slip, not a belief** to see an arithmetic slip kept apart from a belief.
 
 ## Why
 

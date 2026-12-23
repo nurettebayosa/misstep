@@ -17,6 +17,7 @@ import {
   type ProbeQuestion,
   type ProbeState,
 } from "../session";
+import { predict } from "../probe";
 import { EXAMPLES } from "./examples";
 import evalResults from "../../eval/out/results.json";
 
@@ -667,6 +668,29 @@ function renderProbe(a: Analysis, d: Diagnosis, u: string, lineNo: number, fromT
   });
 }
 
+/** Why the check question decided: the student's answer, what this belief predicts, and what the rival belief would have given. */
+function probeEvidence(st: ProbeState, ruleId: string, u: string): string {
+  const last = st.asked[st.asked.length - 1];
+  if (!last) return "";
+  const eq = parseEq(last.problem);
+  const ans = (s: string) => `<i class="v">${esc(u)}</i>\u2009=\u2009${esc(s.replace(/-/g, "\u2212"))}`;
+  const mine = predict(MAL.find((m) => m.id === ruleId)!, eq);
+  const correct = predict(null, eq)[0];
+  const rival = st.hyps
+    .filter((h) => h !== "none" && h !== ruleId)
+    .map((h) => MAL.find((m) => m.id === h)!)
+    .map((m) => ({ m, a: predict(m, eq) }))
+    .find(({ a }) => !a.includes(last.answer));
+  const mineText = mine.includes(last.answer)
+    ? last.answer === correct
+      ? "the right answer, and this belief gives it too because it doesn't touch that question"
+      : "what this belief predicts"
+    : "closest to this belief";
+  const rivalText = rival ? ` \u201c${esc(rival.m.name)}\u201d would have given ${ans(rival.a[0]!)}.` : "";
+  const more = st.asked.length > 1 ? ` (after ${st.asked.length} check questions)` : "";
+  return `<p class="meta">Check question${more}: ${eqHtml(showEq(eq), u)}. You answered ${ans(last.answer)}: ${mineText}.${rivalText}</p>`;
+}
+
 const ICON_YES = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>`;
 const ICON_NO = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>`;
 
@@ -696,7 +720,8 @@ function renderResult(a: Analysis, d: Diagnosis, u: string, lineNo: number, from
   const stepOne = `
     <div class="a-block">
       <p class="belief">Line ${lineNo} seems to assume that ${esc(lowerFirst(rule.belief ?? rule.name))}</p>
-      <p class="meta">${esc(rule.name)}${eedi}${probes.length ? ` · confirmed by your answer to ${probes.length === 1 ? "the check question" : `${probes.length} check questions`}` : ""}</p>
+      <p class="meta">${esc(rule.name)}${eedi}</p>
+      ${probeEvidence(st, rule.id, u)}
     </div>
     <div class="a-block">
       <h4 class="label">The proof</h4>
