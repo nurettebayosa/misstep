@@ -6,6 +6,19 @@ Everything runs in the browser: no account, no server, no AI model. Nothing a st
 
 **Try it:** https://misstep-nine.vercel.app · **Devpost:** https://devpost.com/software/misstep-r8t50p (ConstructEd 2026) · **Video (1:49):** https://youtu.be/jW_o450Ul5I
 
+![The answer thread jumps at line 3; two beliefs could produce that line, so Misstep asks one question first](docs/thread-and-question.png)
+
+## For judges: where each criterion lives
+
+| Criterion | Where to look |
+|---|---|
+| Clarity and Significance of Educational Problem (30%) | [Why](#why): the same wrong answer from two different beliefs, and why these errors persist (Booth et al., 2014) |
+| Creativity and Originality (25%) | [How it works](#how-it-works), steps 2 and 4: each belief is code that is replayed on the line before, and the follow-up question is chosen to separate the beliefs that still fit |
+| Quality of Solution or Prototype (25%) | The live site, 78 tests (`npm run test`), exact fractions, and everything running in the browser with no server |
+| Depth of Evaluation and Planning (20%) | [Evidence, and what it does not show](#evidence-and-what-it-does-not-show) (simulated and external checks, with their limits) and [What comes next](#what-comes-next) |
+
+**Try it in one minute:** open https://misstep-nine.vercel.app, choose **Example → Two beliefs fit**, answer the one question it asks, and read the belief it names with the line that proves it. Then choose **A slip, not a belief** to see an arithmetic slip kept apart from a belief.
+
 ## Why
 
 A wrong answer says nothing about *why*. Two students who both write `x = 13/3` for `3(x + 2) = 15` may hold different beliefs: one multiplied only the first term in the brackets, the other took the 2 away from 15 before dealing with the 3. "Wrong, try again" helps neither, and re-teaching the whole topic wastes time for both. Negative-sign and balance errors are the most persistent errors in Algebra I (Booth et al., 2014), and they hide behind final answers.
@@ -36,9 +49,20 @@ These students are generated from the same rules the engine knows, so the number
 - First run, blind (the rules were committed in `e97fe6f` before the dataset was downloaded): both correct solutions were recognised as correct, all 8 wrong lines were found, and the right belief was named for 2 of 8 (one more partly). One was wrongly called a slip. Saved as `eval/out/external_v1_before_fixes.json`.
 - After adding the beliefs it missed: 7 of 8. This second number was tuned on the same 10 examples and is not a held-out result. `m - 3 = 4m → m = 3m` is still unexplained.
 
+![After the answer: the belief in plain words, its Eedi ID, the line that belief produces next to the student's line, and two targeted problems](docs/belief-with-proof.png)
+
 ## Scope
 
 Linear equations in one unknown (any single letter), rational numbers, brackets and simple fractions. Squares, two unknowns and inequalities are reported as not checked. A belief nobody has written down will not be recognised; Misstep says so instead of guessing.
+
+## What comes next
+
+1. **Classroom pilot.** 30–60 students solve eight linear equations; two teachers label the belief behind each first wrong line on their own. Measure how often Misstep agrees with the teachers compared with how often the teachers agree with each other, and whether students who do the two targeted problems avoid the same belief on a check one week later.
+2. **Teacher view.** The same engine on a whole class's working gives a count per belief ("9 students moved a term without changing its sign"), so a teacher re-teaches one idea instead of re-marking 30 papers.
+3. **Open catalogue.** Each belief is one small function with a source and a test, so teachers and researchers can add new ones.
+4. **More inputs and topics:** photos of handwritten working through the same deterministic check, then inequalities and simultaneous equations, and an Indonesian interface.
+
+<img src="docs/phone.png" alt="On a phone: an ambiguous line that triggers a question, and an arithmetic slip told apart from a belief" width="720">
 
 ## Run it
 
