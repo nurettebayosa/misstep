@@ -34,7 +34,8 @@ function tokenize(src: string, unknown = "x"): Tok[] {
       continue;
     }
     if (/[0-9.]/.test(c)) {
-      const m = /^\d*\.?\d+|^\d+\.?/.exec(s.slice(i))!;
+      const m = /^\d*\.?\d+|^\d+\.?/.exec(s.slice(i));
+      if (!m) throw new ParseError("A dot needs a number next to it, as in 0.5", i);
       const v = Q.parse(m[0].endsWith(".") ? m[0].slice(0, -1) : m[0]);
       if (!v) throw new ParseError(`\u201c${m[0]}\u201d is not a number`, i);
       out.push({ t: "num", v, pos: i });
@@ -172,7 +173,11 @@ function times(a: Node, b: Node): Node {
   return mul(...fs);
 }
 
+/** Trying every belief on a line grows fast with its length: a pasted page would freeze the tab. */
+export const MAX_LINE = 120;
+
 export function parseEq(src: string, unknown = unknownOf(src)): Eq {
+  if (src.length > MAX_LINE) throw new ParseError(`This line is too long to check (${MAX_LINE} characters at most)`, MAX_LINE);
   return new Parser(tokenize(src, unknown), src.length).equation();
 }
 

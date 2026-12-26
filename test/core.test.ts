@@ -3,6 +3,7 @@ import { parseEq, parseExpr, ParseError } from "../src/parse";
 import { show, showEq } from "../src/ast";
 import { solve, showSol, sameSides } from "../src/linear";
 import { Q } from "../src/q";
+import { checkWork } from "../src/diagnose";
 
 describe("Q", () => {
   it("reduces and parses", () => {
@@ -67,4 +68,20 @@ describe("sameSides", () => {
     expect(sameSides(parseEq("3x + 6 = 11"), parseEq("3x = 5"))).toBe(false);
   });
   it("show handles negatives", () => expect(show(parseExpr("-x + -3"))).toBe("-x - 3"));
+});
+
+describe("input a student can paste by accident", () => {
+  it("refuses a line too long to check instead of freezing the page", () => {
+    expect(() => parseEq("x = " + "1+".repeat(5000) + "1")).toThrow(/too long/);
+  });
+  it("checks the longest line it accepts within a second", () => {
+    const long = "x = " + "1+".repeat(57) + "1";
+    const t = performance.now();
+    checkWork([parseEq("x + 1 = 60"), parseEq(long)]);
+    checkWork([parseEq(long), parseEq("x = 9")]);
+    expect(performance.now() - t).toBeLessThan(1000);
+  });
+  it("says what is wrong with a lone dot", () => {
+    expect(() => parseEq("x = .")).toThrow(/dot needs a number/);
+  });
 });

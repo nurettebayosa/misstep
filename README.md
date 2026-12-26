@@ -14,7 +14,7 @@ Everything runs in the browser: no account, no server, no AI model. Nothing a st
 |---|---|
 | Clarity and Significance of Educational Problem (30%) | [Why](#why): the same wrong answer from two different beliefs, and why these errors persist (Booth et al., 2014) |
 | Creativity and Originality (25%) | [How it works](#how-it-works), steps 2 and 4: each belief is code that is replayed on the line before, and the follow-up question is chosen to separate the beliefs that still fit |
-| Quality of Solution or Prototype (25%) | The live site, 78 tests (`npm run test`), exact fractions, and everything running in the browser with no server |
+| Quality of Solution or Prototype (25%) | The live site, 81 tests (`npm run test`), exact fractions, and everything running in the browser with no server |
 | Depth of Evaluation and Planning (20%) | [Evidence, and what it does not show](#evidence-and-what-it-does-not-show) (simulated and external checks, with their limits) and [What comes next](#what-comes-next) |
 
 **Try it in one minute:** open https://misstep-nine.vercel.app, pick **Two beliefs fit** in the example menu at the top (it opens on “Moving a term”), answer the check question right or wrong, and read the belief it names: the result shows your answer, what that belief predicts, what the other belief would have given, and the line that proves it. Then choose **A slip, not a belief** to see an arithmetic slip kept apart from a belief.
@@ -68,7 +68,7 @@ Linear equations in one unknown (any single letter), rational numbers, brackets 
 
 ```bash
 npm install
-npm run test        # 78 tests
+npm run test        # 81 tests
 npx vite            # dev server
 npx vite build      # static site in dist/
 npm run eval        # identifiability evaluation (PER_RULE=200 for the full run)
